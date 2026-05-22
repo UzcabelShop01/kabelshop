@@ -1,708 +1,1415 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="description" content="UzcabelShop — официальный прайс-лист 2026. Силовые, контрольные, связи, эмалированные кабели и провода. Доставка по Узбекистану."/>
-<title>UzcabelShop — Кабельно-проводниковая продукция</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --primary:#003d82;--primary-dark:#002857;--accent:#e30613;--accent-light:#ff1f2d;
-  --dark:#0a1929;--text:#1e293b;--muted:#64748b;--light-text:#94a3b8;
-  --bg:#ffffff;--surface:#f8fafc;--border:#e2e8f0;--border-dark:#cbd5e1;
-  --success:#059669;--warning:#f59e0b;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow:0 4px 16px rgba(0,0,0,.08);
-  --shadow-lg:0 10px 40px rgba(0,0,0,.12);
-  --radius:10px;--radius-lg:14px;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter','SF Pro Display',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavoiyUzElectrode | Графитированные электроды HP/UHP</title>
+    <meta name="description" content="Производитель графитированных электродов для электродуговых печей в Навои, Узбекистан. Прямые поставки, ISO 9001.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js & GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-off-white: #F5F2EC;
+            --bg-graphite: #1A1A1A;
+            --accent-copper: #B87333;
+            --text-anthracite: #2B2B2B;
+            --hairline-gray: #9C9489;
+            --copper-light: #D4A574;
+            --copper-dark: #8B5A2B;
+        }
 
-/* TOP BAR */
-.topbar{background:var(--dark);color:#fff;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.topbar-inner{max-width:1280px;margin:0 auto;padding:0 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.topbar-left{display:flex;gap:1.25rem;align-items:center;color:#cbd5e1}
-.topbar-left span{display:flex;align-items:center;gap:5px}
-.topbar-left a{color:#fff;text-decoration:none;font-weight:500}
-.topbar-left a:hover{color:var(--accent-light)}
-.topbar-right{display:flex;gap:.5rem;align-items:center}
-.lang-switcher,.curr-switcher{display:flex;background:rgba(255,255,255,.08);border-radius:6px;padding:2px;gap:1px}
-.lang-btn,.curr-btn{background:transparent;border:none;color:#cbd5e1;padding:3px 9px;font-size:11px;font-weight:600;cursor:pointer;border-radius:4px;letter-spacing:.3px;text-transform:uppercase;transition:all .15s}
-.lang-btn.active,.curr-btn.active{background:var(--accent);color:#fff}
-.lang-btn:hover:not(.active),.curr-btn:hover:not(.active){color:#fff}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* HEADER */
-header{background:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm)}
-.header-inner{max-width:1280px;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1.5rem;height:78px}
-.logo{flex-shrink:0;text-decoration:none;display:flex;flex-direction:column;line-height:1.05}
-.logo-main{font-size:1.7rem;font-weight:900;color:var(--dark);letter-spacing:-1px}
-.logo-main span{color:var(--accent)}
-.logo-sub{font-size:9px;color:var(--muted);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
-.search-bar{flex:1;display:flex;border:2px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff;max-width:560px;transition:border-color .15s}
-.search-bar:focus-within{border-color:var(--primary)}
-.search-bar input{flex:1;border:none;outline:none;padding:11px 16px;font-size:14px;color:var(--text);background:transparent}
-.search-bar input::placeholder{color:var(--light-text)}
-.search-btn{background:var(--primary);border:none;padding:0 22px;cursor:pointer;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;transition:background .15s}
-.search-btn:hover{background:var(--primary-dark)}
-.header-actions{display:flex;gap:.6rem;align-items:center;flex-shrink:0}
-.icon-btn{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:9px 14px;cursor:pointer;color:var(--text);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;text-decoration:none;transition:all .15s;position:relative}
-.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
-.cart-btn-main{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-.cart-btn-main:hover{background:var(--accent-light);border-color:var(--accent-light);color:#fff}
-.cart-count{background:#fff;color:var(--accent);border-radius:50%;min-width:22px;height:22px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.cart-btn-main .cart-count{background:#fff}
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* HERO */
-.hero{background:linear-gradient(135deg,var(--dark) 0%,#0c2545 50%,var(--primary-dark) 100%);color:#fff;padding:3.5rem 1.25rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;right:-10%;width:60%;height:100%;background:radial-gradient(circle,rgba(227,6,19,.15) 0%,transparent 60%);pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-50%;left:-10%;width:50%;height:150%;background:radial-gradient(circle,rgba(0,61,130,.4) 0%,transparent 60%);pointer-events:none}
-.hero-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:center;position:relative;z-index:1}
-.hero-content h1{font-size:2.5rem;font-weight:800;margin-bottom:.75rem;line-height:1.15;letter-spacing:-1px}
-.hero-content h1 span{color:var(--accent);background:linear-gradient(120deg,var(--accent),#ff4757);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero-content p{color:#cbd5e1;font-size:1.05rem;margin-bottom:1.5rem;max-width:600px}
-.hero-stats{display:flex;gap:1.5rem;margin-top:1.75rem;flex-wrap:wrap}
-.stat{display:flex;flex-direction:column}
-.stat-num{font-size:1.85rem;font-weight:800;color:#fff;line-height:1}
-.stat-num span{color:var(--accent)}
-.stat-label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-top:4px;font-weight:600}
-.hero-visual{display:flex;justify-content:center;align-items:center;font-size:8rem;opacity:.85;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
-.hero-badges{display:flex;gap:.6rem;margin-top:1.5rem;flex-wrap:wrap}
-.hero-badge{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:7px 16px;font-size:12px;color:#e2e8f0;font-weight:600;display:flex;align-items:center;gap:5px}
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-off-white);
+            color: var(--text-anthracite);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
 
-/* CATEGORIES STRIP */
-.cat-strip{background:#fff;border-bottom:1px solid var(--border);padding:1rem 1.25rem;position:sticky;top:78px;z-index:90;backdrop-filter:blur(8px);background:rgba(255,255,255,.96)}
-.cat-strip-inner{max-width:1280px;margin:0 auto;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:.25rem 0}
-.cat-strip-inner::-webkit-scrollbar{display:none}
-.cat-pill{background:var(--surface);border:1.5px solid var(--border);border-radius:50px;padding:7px 16px;cursor:pointer;color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;transition:all .18s;display:flex;align-items:center;gap:6px;flex-shrink:0}
-.cat-pill:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
-.cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,61,130,.3)}
-.cat-pill-count{background:rgba(0,0,0,.07);font-size:11px;padding:1px 7px;border-radius:20px;font-weight:700}
-.cat-pill.active .cat-pill-count{background:rgba(255,255,255,.25)}
+        .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
 
-/* MAIN */
-.main{max-width:1280px;margin:0 auto;padding:2rem 1.25rem 4rem}
-.section-head{margin-bottom:1.5rem}
-.section-title{font-size:1.4rem;font-weight:800;color:var(--dark);letter-spacing:-.5px;margin-bottom:.4rem}
-.section-sub{font-size:13px;color:var(--muted)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;background:var(--surface);padding:.875rem 1.125rem;border-radius:var(--radius);border:1px solid var(--border)}
-.result-count{font-size:13px;color:var(--muted);font-weight:600}
-.result-count strong{color:var(--text);font-weight:800}
-.sort-sel{border:1.5px solid var(--border);border-radius:8px;padding:7px 14px;font-size:13px;color:var(--text);background:#fff;cursor:pointer;outline:none;font-weight:600}
+        .font-mono {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+        }
 
-/* GRID */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.125rem}
-.card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .2s;display:flex;flex-direction:column;position:relative}
-.card:hover{box-shadow:var(--shadow);border-color:var(--primary);transform:translateY(-2px)}
-.card-top{height:130px;display:flex;align-items:center;justify-content:center;font-size:3rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
-.card-top::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
-.card-top-icon{position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.1))}
-.card-unit{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:50px;letter-spacing:.3px;z-index:2;backdrop-filter:blur(4px)}
-.card-body{padding:1rem;flex:1;display:flex;flex-direction:column}
-.card-cat{font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.card-name{font-size:14.5px;font-weight:700;margin-bottom:auto;line-height:1.3;color:var(--dark);font-family:'SF Mono','Monaco',monospace;letter-spacing:-.2px}
-.card-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;margin-top:.875rem;padding-top:.875rem;border-top:1px dashed var(--border)}
-.price-wrap{display:flex;flex-direction:column;line-height:1.1}
-.price{font-size:1.15rem;font-weight:800;color:var(--dark);letter-spacing:-.5px}
-.price-unit{font-size:10px;color:var(--muted);margin-top:3px;font-weight:600}
-.add-btn{background:var(--primary);border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.add-btn:hover{background:var(--accent);transform:scale(1.05)}
-.add-btn:active{transform:scale(.95)}
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-copper);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
 
-/* PAGINATION */
-.pagination{display:flex;justify-content:center;gap:.4rem;margin-top:2.5rem;flex-wrap:wrap}
-.page-btn{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:8px 13px;cursor:pointer;color:var(--text);font-size:13px;font-weight:700;min-width:38px;transition:all .15s}
-.page-btn:hover:not(.active):not(:disabled){border-color:var(--primary);color:var(--primary)}
-.page-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.page-btn:disabled{opacity:.4;cursor:not-allowed}
+        .cursor.active {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(184, 115, 51, 0.3);
+        }
 
-.no-results{text-align:center;color:var(--muted);padding:4rem 1rem;grid-column:1/-1;background:var(--surface);border-radius:var(--radius-lg);border:2px dashed var(--border)}
-.no-results-icon{font-size:3rem;margin-bottom:.75rem;opacity:.4}
-.no-results-text{font-size:1rem;font-weight:600;margin-bottom:.4rem}
-.no-results-hint{font-size:13px}
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(245, 242, 236, 0.8);
+            border-bottom: 1px solid rgba(156, 148, 137, 0.2);
+        }
 
-/* CART OVERLAY */
-.cart-overlay{position:fixed;inset:0;background:rgba(10,25,41,.55);z-index:200;display:none;justify-content:flex-end;backdrop-filter:blur(2px)}
-.cart-overlay.open{display:flex;animation:fadeIn .2s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.cart-panel{background:#fff;width:420px;max-width:100%;height:100%;overflow-y:auto;display:flex;flex-direction:column;animation:slideIn .25s ease-out}
-@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
-.cart-head{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:5}
-.cart-head h2{font-size:1.15rem;font-weight:800;color:var(--dark)}
-.close-btn{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:1rem;color:var(--text);display:flex;align-items:center;justify-content:center;transition:all .15s}
-.close-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.cart-body{flex:1;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.75rem}
-.cart-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.875rem;display:flex;gap:.75rem;align-items:flex-start}
-.ci-icon{font-size:1.6rem;flex-shrink:0;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px}
-.ci-info{flex:1;min-width:0}
-.ci-name{font-size:13px;font-weight:700;margin-bottom:2px;color:var(--dark);font-family:'SF Mono',monospace}
-.ci-cat{font-size:10px;color:var(--primary);font-weight:700;text-transform:uppercase;margin-bottom:5px}
-.ci-price{font-size:12px;color:var(--accent);font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.qty-row{display:flex;align-items:center;gap:6px;margin-top:8px}
-.qty-btn{background:#fff;border:1px solid var(--border);border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;font-weight:700;color:var(--dark);transition:all .15s;display:flex;align-items:center;justify-content:center}
-.qty-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.qty{font-size:13px;font-weight:800;min-width:28px;text-align:center;color:var(--dark)}
-.ci-sub{font-size:12px;font-weight:800;color:var(--dark);margin-left:auto}
-.rm-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:4px;flex-shrink:0;transition:color .15s}
-.rm-btn:hover{color:var(--accent)}
-.cart-empty{text-align:center;color:var(--muted);padding:3rem 1rem;font-size:.95rem}
-.cart-empty-icon{font-size:3.5rem;opacity:.3;margin-bottom:.75rem}
-.cart-summary-wrap{background:var(--surface);padding:1.25rem 1.5rem;border-top:2px solid var(--border)}
-.sum-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
-.sum-row strong{color:var(--text)}
-.sum-total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:800;color:var(--dark);padding-top:10px;border-top:1px solid var(--border);margin-top:10px}
-.sum-total .price{color:var(--accent);font-size:1.3rem}
-.checkout-btn{background:var(--accent);border:none;border-radius:var(--radius);padding:14px;font-size:14px;font-weight:800;color:#fff;cursor:pointer;width:100%;margin-top:1rem;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px}
-.checkout-btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:var(--shadow)}
-.order-form{display:none;flex-direction:column;gap:.7rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
-.order-form.open{display:flex}
-.form-input{border:1.5px solid var(--border);border-radius:8px;padding:11px 14px;font-size:14px;width:100%;outline:none;color:var(--text);background:#fff;transition:border-color .15s;font-family:inherit}
-.form-input:focus{border-color:var(--primary)}
-.form-title{font-size:14px;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:6px}
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-anthracite);
+            text-decoration: none;
+        }
 
-/* TOAST */
-.toast{position:fixed;bottom:1.75rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;font-weight:600;padding:12px 24px;border-radius:50px;font-size:13px;z-index:400;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .logo span {
+            color: var(--accent-copper);
+        }
 
-/* FOOTER */
-footer{background:var(--dark);color:#94a3b8;padding:3rem 1.25rem 1.5rem;margin-top:3rem}
-.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
-.footer-col h3{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:.875rem;text-transform:uppercase;letter-spacing:.5px}
-.footer-col p,.footer-col a{font-size:13px;line-height:1.7;color:#94a3b8;text-decoration:none;display:block}
-.footer-col a:hover{color:var(--accent-light)}
-.footer-logo{font-size:1.4rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:.5rem}
-.footer-logo span{color:var(--accent)}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;text-align:center;font-size:12px;color:#64748b}
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
 
-@media(max-width:768px){
-  .header-inner{height:auto;padding:.875rem 1.25rem;flex-wrap:wrap;gap:.75rem}
-  .search-bar{order:3;width:100%;max-width:100%}
-  .hero-inner{grid-template-columns:1fr;gap:1.5rem;text-align:center}
-  .hero-content h1{font-size:1.8rem}
-  .hero-visual{font-size:5rem}
-  .hero-stats{justify-content:center}
-  .topbar-inner{font-size:11px}
-  .topbar-left span:nth-child(2),.topbar-left span:nth-child(3){display:none}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.75rem}
-  .card-top{height:100px;font-size:2.2rem}
-  .card-name{font-size:13px}
-  .footer-inner{grid-template-columns:1fr 1fr;gap:1.5rem}
-  .cat-strip{top:auto;position:static}
-  .icon-btn span:not(.cart-count){display:none}
-  .cart-panel{width:100%}
-}
-</style>
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-anthracite);
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-copper);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.5rem;
+            background: var(--text-anthracite);
+            color: var(--bg-off-white);
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-copper);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-copper);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 500;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-anthracite);
+        }
+
+        .hero-subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--hairline-gray);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--hairline-gray);
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-anthracite);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--hairline-gray);
+            margin-top: 0.25rem;
+        }
+
+        .hero-3d {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #hero-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: var(--text-anthracite);
+            color: var(--bg-off-white);
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-copper);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--text-anthracite);
+            border: 1px solid var(--hairline-gray);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-copper);
+            color: var(--accent-copper);
+        }
+
+        /* Runline */
+        .runline {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            right: 0;
+            padding: 0 3rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--hairline-gray);
+            display: flex;
+            gap: 3rem;
+        }
+
+        .runline-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .runline-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-copper);
+            border-radius: 50%;
+        }
+
+        /* Product Section */
+        .product {
+            padding: 8rem 3rem;
+            background: var(--bg-graphite);
+            color: var(--bg-off-white);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-copper);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(156, 148, 137, 0.2);
+            padding: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-copper);
+            transform: translateY(-4px);
+        }
+
+        .product-type {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-copper);
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-specs {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--hairline-gray);
+            line-height: 2;
+        }
+
+        .product-specs li {
+            list-style: none;
+        }
+
+        /* Specifications Section */
+        .specs {
+            padding: 8rem 3rem;
+        }
+
+        .configurator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .config-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .control-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--hairline-gray);
+        }
+
+        .control-input {
+            padding: 1rem;
+            background: transparent;
+            border: 1px solid var(--hairline-gray);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-anthracite);
+            transition: border-color 0.3s;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: var(--accent-copper);
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 4px;
+            background: var(--hairline-gray);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .range-fill {
+            height: 100%;
+            background: var(--accent-copper);
+            border-radius: 2px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--text-anthracite);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            cursor: grab;
+        }
+
+        .spec-preview {
+            background: var(--bg-graphite);
+            color: var(--bg-off-white);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .preview-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .preview-table {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .preview-table td {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(156, 148, 137, 0.2);
+        }
+
+        .preview-table td:first-child {
+            color: var(--hairline-gray);
+        }
+
+        .preview-table td:last-child {
+            text-align: right;
+            color: var(--accent-copper);
+        }
+
+        /* Production Section */
+        .production {
+            padding: 8rem 3rem;
+            background: var(--bg-off-white);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid var(--hairline-gray);
+            transition: all 0.3s;
+        }
+
+        .process-step:hover {
+            border-color: var(--accent-copper);
+        }
+
+        .step-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            color: var(--hairline-gray);
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-desc {
+            font-size: 0.875rem;
+            color: var(--hairline-gray);
+        }
+
+        .production-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            padding-top: 4rem;
+            border-top: 1px solid var(--hairline-gray);
+        }
+
+        .prod-stat {
+            text-align: center;
+        }
+
+        .prod-stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: var(--accent-copper);
+        }
+
+        .prod-stat-label {
+            font-size: 0.875rem;
+            color: var(--hairline-gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Quality Section */
+        .quality {
+            padding: 8rem 3rem;
+            background: var(--bg-graphite);
+            color: var(--bg-off-white);
+        }
+
+        .certificates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(156, 148, 137, 0.2);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent-copper);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            color: var(--accent-copper);
+            margin-bottom: 1rem;
+        }
+
+        .cert-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-desc {
+            font-size: 0.875rem;
+            color: var(--hairline-gray);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 3rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 2;
+            color: var(--hairline-gray);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--hairline-gray);
+        }
+
+        .form-input {
+            padding: 1rem;
+            background: transparent;
+            border: 1px solid var(--hairline-gray);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            color: var(--text-anthracite);
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-copper);
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 3rem;
+            background: var(--text-anthracite);
+            color: var(--bg-off-white);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.875rem;
+            color: var(--hairline-gray);
+            margin-top: 1rem;
+            max-width: 300px;
+        }
+
+        .footer-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-copper);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            font-size: 0.875rem;
+            color: var(--hairline-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-copper);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(156, 148, 137, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: var(--hairline-gray);
+        }
+
+        .footer-lang {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-lang a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--hairline-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-lang a:hover {
+            color: var(--accent-copper);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                padding-top: 6rem;
+            }
+
+            .hero-3d {
+                position: relative;
+                width: 100%;
+                height: 400px;
+                margin-top: 2rem;
+            }
+
+            .configurator,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero,
+            .product,
+            .specs,
+            .production,
+            .quality,
+            .contact {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .production-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .number-counter {
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
 
-<div class="toast" id="toast"></div>
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="logo">Navoiy<span>Uz</span>Electrode</a>
+        <ul class="nav-links">
+            <li><a href="#product">Продукция</a></li>
+            <li><a href="#specs">Характеристики</a></li>
+            <li><a href="#production">Производство</a></li>
+            <li><a href="#quality">Качество</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+        <button class="nav-cta">Личный кабинет</button>
+    </nav>
 
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="topbar-inner">
-    <div class="topbar-left">
-      <span>📞 <a href="tel:+998712629365">+998 (71) 262-93-65</a></span>
-      <span data-i18n="topbar.schedule">🕘 Пн–Сб: 9:00–18:00</span>
-      <span data-i18n="topbar.delivery">🚚 Доставка по Узбекистану</span>
-    </div>
-    <div class="topbar-right">
-      <div class="curr-switcher">
-        <button class="curr-btn active" data-curr="USD" onclick="setCurrency('USD',this)">USD</button>
-        <button class="curr-btn" data-curr="UZS" onclick="setCurrency('UZS',this)">UZS</button>
-      </div>
-      <div class="lang-switcher">
-        <button class="lang-btn" data-lang="uz" onclick="setLang('uz',this)">UZ</button>
-        <button class="lang-btn active" data-lang="ru" onclick="setLang('ru',this)">RU</button>
-        <button class="lang-btn" data-lang="en" onclick="setLang('en',this)">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- HEADER -->
-<header>
-  <div class="header-inner">
-    <a href="#" class="logo">
-      <div class="logo-main">Uzcabel<span>Shop</span></div>
-      <div class="logo-sub" data-i18n="logo.sub">Прайс-лист 23.01.2026</div>
-    </a>
-    <div class="search-bar">
-      <input type="text" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Поиск по марке, размеру..." oninput="onSearch()"/>
-      <button class="search-btn" onclick="render()">🔍 <span data-i18n="search.btn">Найти</span></button>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn cart-btn-main" onclick="openCart()">
-        🛒 <span data-i18n="cart.title">Корзина</span>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-content">
-      <h1 data-i18n="hero.title">Кабельно-проводниковая <span>продукция</span></h1>
-      <p data-i18n="hero.subtitle">Полный каталог силовых, контрольных кабелей и проводов от ведущего производителя Узбекистана. Сертифицированная продукция со склада в Ташкенте.</p>
-      <div class="hero-stats">
-        <div class="stat"><span class="stat-num"><span>1651</span>+</span><span class="stat-label" data-i18n="hero.stat1">Позиций</span></div>
-        <div class="stat"><span class="stat-num"><span>21</span></span><span class="stat-label" data-i18n="hero.stat2">Категория</span></div>
-        <div class="stat"><span class="stat-num"><span>30</span>+</span><span class="stat-label" data-i18n="hero.stat3">Лет на рынке</span></div>
-      </div>
-      <div class="hero-badges">
-        <span class="hero-badge">✅ <span data-i18n="hero.badge1">ГОСТ сертификат</span></span>
-        <span class="hero-badge">🏭 <span data-i18n="hero.badge2">Собственное производство</span></span>
-        <span class="hero-badge">📦 <span data-i18n="hero.badge3">Оптовые цены</span></span>
-      </div>
-    </div>
-    <div class="hero-visual">🔌</div>
-  </div>
-</div>
-
-<!-- CATEGORIES STRIP -->
-<div class="cat-strip">
-  <div class="cat-strip-inner" id="catStrip"></div>
-</div>
-
-<!-- MAIN -->
-<div class="main">
-  <div class="section-head">
-    <h2 class="section-title" id="sectionTitle" data-i18n="section.all">Все товары</h2>
-    <p class="section-sub" id="sectionSub" data-i18n="section.sub">Прайс-лист обновлён 23 января 2026</p>
-  </div>
-  <div class="toolbar">
-    <div class="result-count" id="resultCount"></div>
-    <select class="sort-sel" id="sortSel" onchange="render()">
-      <option value="default" data-i18n="sort.default">Сортировка: рекомендуемое</option>
-      <option value="low" data-i18n="sort.low">Цена: по возрастанию</option>
-      <option value="high" data-i18n="sort.high">Цена: по убыванию</option>
-      <option value="name" data-i18n="sort.name">По наименованию</option>
-    </select>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div class="pagination" id="pagination"></div>
-</div>
-
-<!-- CART -->
-<div class="cart-overlay" id="cartOverlay" onclick="closeOutside(event)">
-  <div class="cart-panel">
-    <div class="cart-head">
-      <h2>🛒 <span data-i18n="cart.title">Корзина</span></h2>
-      <button class="close-btn" onclick="closeCart()">✕</button>
-    </div>
-    <div class="cart-body" id="cartBody"></div>
-    <div id="cartSummary" style="display:none">
-      <div class="cart-summary-wrap">
-        <div class="sum-row"><span data-i18n="cart.items">Позиций</span><strong id="sumItems"></strong></div>
-        <div class="sum-row"><span data-i18n="cart.delivery">Доставка</span><strong data-i18n="cart.deliveryNote">По договорённости</strong></div>
-        <div class="sum-total"><span data-i18n="cart.total">Итого</span><span class="price" id="sumTotal"></span></div>
-        <button class="checkout-btn" id="checkoutBtn" onclick="showForm()"><span data-i18n="cart.checkout">Оформить заказ</span> →</button>
-        <div class="order-form" id="orderForm">
-          <div class="form-title">📋 <span data-i18n="form.title">Контактные данные</span></div>
-          <input class="form-input" type="text" id="fName" data-i18n-placeholder="form.name" placeholder="Ваше имя"/>
-          <input class="form-input" type="tel" id="fPhone" data-i18n-placeholder="form.phone" placeholder="+998 XX XXX-XX-XX"/>
-          <input class="form-input" type="text" id="fAddr" data-i18n-placeholder="form.addr" placeholder="Адрес доставки"/>
-          <textarea class="form-input" id="fNote" data-i18n-placeholder="form.note" placeholder="Комментарий к заказу (необязательно)" rows="2"></textarea>
-          <button class="checkout-btn" onclick="placeOrder()">✅ <span data-i18n="form.submit">Подтвердить заказ</span></button>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Made in Navoiy, Uzbekistan</div>
+            <h1 class="hero-title">Графит, который выдерживает 3000°C</h1>
+            <p class="hero-subtitle">UHP electrodes · Ø 400–700 mm · Плотность тока до 30 А/см²</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Запросить КП</button>
+                <button class="btn-secondary">Скачать каталог</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value number-counter" data-target="12">0</div>
+                    <div class="stat-label">кг/т расход стали</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value number-counter" data-target="30">0</div>
+                    <div class="stat-label">А/см² плотность тока</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">ISO 9001</div>
+                    <div class="stat-label">Сертификация</div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-col">
-      <div class="footer-logo">Uzcabel<span>Shop</span></div>
-      <p data-i18n="footer.about">Кабельно-проводниковая продукция от производителя. Поставки по Узбекистану и на экспорт.</p>
-    </div>
-    <div class="footer-col">
-      <h3 data-i18n="footer.contacts">Контакты</h3>
-      <a href="tel:+998712629365">+998 (71) 262-93-65</a>
-      <a href="mailto:info@uzkabel.uz">info@uzkabel.uz</a>
-      <a href="#" data-i18n="footer.addr">г. Ташкент, ул. Промышленная</a>
-    </div>
-    <div class="footer-col">
-      <h3 data-i18n="footer.schedule">Режим работы</h3>
-      <p data-i18n="footer.workdays">Пн–Сб: 9:00–18:00</p>
-      <p data-i18n="footer.sunday">Воскресенье: выходной</p>
-    </div>
-    <div class="footer-col">
-      <h3 data-i18n="footer.payment">Оплата и доставка</h3>
-      <p data-i18n="footer.cash">💵 Наличный / безналичный расчёт</p>
-      <p data-i18n="footer.dlv">🚚 Доставка по Ташкенту и регионам</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    © 2026 UzcabelShop. <span data-i18n="footer.rights">Все права защищены.</span> | <span data-i18n="footer.price">Цены на FCA Ташкент</span>
-  </div>
-</footer>
-
-<script>
-const CATEGORIES_RU = ["Кабели грузонесущие геофизические", "Кабели дальней связи", "Кабели единичной скрутки", "Кабели парной скрутки", "Кабели радиочастотные", "Провода устоновочные с алюминиевой жилой", "Провода установочные с медной жилой", "Провода соединительные с пластмассовой изоляцией", "Провода неизолированные медные за 1000 кг", "Провода контактные за 1000 кг", "Провода неизолированные алюминиевые за 1000 кг", "Провода обмоточные", "Провода бытового назначения", "Провода сигнально-силовые", "Кабели силовые гибкие (шланговые)", "Кабели для погружных нефтенасосов", "Кабели для подвижного состава", "с изоляцией из сшитого полтэтилена", "с пластмассовой изоляцией на напр. 0,66 кВ, 1 кВ", "с медной жилой с ПВХ озоляцией и оболочкой", "с бумажной пропитанной изоляцией в свинцовой оболочке", "Провода эмалированные", "Провод кросовый", "Кабель телефонной связи", "Катанка медная за 1000 кг"];
-const CATEGORIES_META = {"Кабели грузонесущие геофизические": {"uz": "Yuk koʻtaruvchi geofizik kabellar", "en": "Geophysical load-bearing cables", "icon": "⛏️", "color": "#8b5cf6"}, "Кабели дальней связи": {"uz": "Uzoq aloqa kabellari", "en": "Long-distance communication cables", "icon": "📞", "color": "#0891b2"}, "Кабели единичной скрутки": {"uz": "Birlik buralgan kabellar", "en": "Single-twist cables", "icon": "🔗", "color": "#0ea5e9"}, "Кабели парной скрутки": {"uz": "Juftlik buralgan kabellar", "en": "Pair-twist cables", "icon": "🔀", "color": "#06b6d4"}, "Кабели радиочастотные": {"uz": "Radiochastotali kabellar", "en": "Radio-frequency cables", "icon": "📡", "color": "#f59e0b"}, "Провода устоновочные с алюминиевой жилой": {"uz": "Alyuminiy oʻzakli oʻrnatish simlari", "en": "Aluminum installation wires", "icon": "🔧", "color": "#94a3b8"}, "Провода установочные с медной жилой": {"uz": "Mis oʻzakli oʻrnatish simlari", "en": "Copper installation wires", "icon": "🛠️", "color": "#d97706"}, "Провода соединительные с пластмассовой изоляцией": {"uz": "Plastik izolyatsiyali ulanish simlari", "en": "Plastic-insulated connecting wires", "icon": "🔌", "color": "#10b981"}, "Провода неизолированные медные за 1000 кг": {"uz": "Izolyatsiyalanmagan mis simlar", "en": "Bare copper wires", "icon": "🟫", "color": "#b45309"}, "Провода контактные за 1000 кг": {"uz": "Kontakt simlari", "en": "Contact wires", "icon": "⚡", "color": "#dc2626"}, "Провода неизолированные алюминиевые за 1000 кг": {"uz": "Izolyatsiyalanmagan alyuminiy simlar", "en": "Bare aluminum wires", "icon": "⬜", "color": "#64748b"}, "Провода обмоточные": {"uz": "Oʻram simlari", "en": "Winding wires", "icon": "🌀", "color": "#7c3aed"}, "Провода бытового назначения": {"uz": "Maishiy simlar", "en": "Household wires", "icon": "🏠", "color": "#059669"}, "Провода сигнально-силовые": {"uz": "Signal-quvvat simlari", "en": "Signal-power wires", "icon": "🚦", "color": "#ef4444"}, "Кабели силовые гибкие (шланговые)": {"uz": "Egiluvchan (shlangli) quvvat kabellari", "en": "Flexible power cables", "icon": "💪", "color": "#0284c7"}, "Кабели для погружных нефтенасосов": {"uz": "Neft nasoslari kabellari", "en": "Submersible oil pump cables", "icon": "🛢️", "color": "#1f2937"}, "Кабели для подвижного состава": {"uz": "Harakatlanuvchi transport kabellari", "en": "Rolling stock cables", "icon": "🚆", "color": "#0369a1"}, "с изоляцией из сшитого полтэтилена": {"uz": "Tikilgan polietilen izolyatsiyali", "en": "XLPE insulated power cables", "icon": "🔵", "color": "#2563eb"}, "с пластмассовой изоляцией на напр. 0,66 кВ, 1 кВ": {"uz": "Plastik izolyatsiyali (0,66kV-1kV)", "en": "Plastic insulated (0.66-1 kV)", "icon": "🟡", "color": "#eab308"}, "с медной жилой с ПВХ озоляцией и оболочкой": {"uz": "Mis oʻzakli PVX izolyatsiyali", "en": "Copper conductor PVC insulated", "icon": "🟧", "color": "#ea580c"}, "с бумажной пропитанной изоляцией в свинцовой оболочке": {"uz": "Qogʻoz izolyatsiyali qoʻrgʻoshin qobiqli", "en": "Paper-lead sheathed cables", "icon": "📜", "color": "#374151"}, "Провода эмалированные": {"uz": "Emallangan simlar", "en": "Enameled wires", "icon": "✨", "color": "#be185d"}, "Провод кросовый": {"uz": "Kross simi", "en": "Cross-connect wire", "icon": "↔️", "color": "#16a34a"}, "Кабель телефонной связи": {"uz": "Telefon aloqa kabeli", "en": "Telephone cables", "icon": "☎️", "color": "#9333ea"}, "Катанка медная за 1000 кг": {"uz": "Mis simchoʻp", "en": "Copper wire rod", "icon": "🟠", "color": "#c2410c"}};
-const PRODUCTS_RAW = [[1, "КГ 1х0,75-55-150", 0, 871.12], [2, "КГ 1х1,5-60-150", 0, 1161.68], [3, "КСПП 1x4x1,2", 1, 1312.03], [4, "ГСП 1х0,5", 13, 71.64], [5, "КГ 1х0,75-30-180", 0, 1032.82], [6, "КГ 3х1,5-60-150", 0, 2415.97], [7, "ГСП 2х0,5", 13, 154.62], [8, "КГ 1х0,75-55-180", 0, 2423.14], [9, "П-274 М 2х0,5", 13, 174.13], [10, "КГ 3х0,75-60-180", 0, 2991.02], [11, "КГ 7х0,75-75-180", 0, 5507.81], [12, "СБПУ 3х0,9", 2, 577.76], [13, "СБПУ 24х0,9", 2, 3063.69], [14, "СБЗПУ 4х0,9", 2, 733.5], [15, "СБЗПУ 27х0,9", 2, 3501.19], [16, "СБПУ 4х0,9", 2, 695.74], [17, "СБПУ 27х0,9", 2, 3396.04], [18, "СБЗПУ 5х0,9", 2, 865.33], [19, "СБЗПУ 30х0,9", 2, 3851.57], [20, "СБПУ 5х0,9", 2, 815.28], [21, "СБПУ 30х0,9", 2, 3732.2], [22, "СБЗПУ 7х0,9", 2, 1090.97], [23, "СБЗПУ 33х0,9", 2, 4194.72], [24, "СБПУ 7х0,9", 2, 1075.74], [25, "СБПУ 33х0,9", 2, 4076.65], [26, "СБЗПУ 9х0,9", 2, 1356.15], [27, "СБЗПУ 37х0,9", 2, 4647.51], [28, "СБПУ 9х0,9", 2, 1331.92], [29, "СБПУ 37х0,9", 2, 4518.24], [30, "СБЗПУ 12х0,9", 2, 1749.13], [31, "СБЗПУ 42х0,9", 2, 5247.75], [32, "СБПУ 12х0,9", 2, 1660.46], [33, "СБПУ 42х0,9", 2, 5110.36], [34, "СБЗПУ 16х0,9", 2, 2205.27], [35, "СБЗПУ 48х0,9", 2, 5884.39], [36, "СБПУ 16х0,9", 2, 2145.21], [37, "СБПУ 48х0,9", 2, 5758.84], [38, "СБЗПУ 19х0,9", 2, 2544.55], [39, "СБЗПУ 61х0,9", 2, 7393.27], [40, "СБПУ 19х0,9", 2, 2478.19], [41, "СБПУ 61х0,9", 2, 7217.76], [42, "СБЗПУ 21х0,9", 2, 2792.12], [43, "СБПУ 21х0,9", 2, 2705.99], [44, "СБЗПУ 3х0,9", 2, 606.37], [45, "СБЗПУ 24х0,9", 2, 3168.65], [46, "СБПУ 3х2х0,9", 3, 962.98], [47, "СБПУ 19х2х0,9", 3, 4637.13], [48, "СБЗПУ 4х2х0,9", 3, 1276.88], [49, "СБЗПУ 30х2х0,9", 3, 7517.62], [50, "СБПУ 4х2х0,9", 3, 1196.55], [51, "СБПУэ 19х2х0,9", 3, 4800.4], [52, "СБЗПУ 7х2х0,9", 3, 2014.64], [53, "СБЗПУэ 3х2х0,9", 3, 1089.87], [54, "СБПУ 7х2х0,9", 3, 1888.55], [55, "СБПУ 24х2х0,9", 3, 5750.25], [56, "СБЗПУ 10х2х0,9", 3, 2777.67], [57, "СБЗПУэ 4х2х0,9", 3, 1351.21], [58, "СБПУэ 7х2х0,9", 3, 1986.89], [59, "СБПУэ 24х2х0,9", 3, 5936.5], [60, "СБЗПУ 12х2х0,9", 3, 3263.12], [61, "СБЗПУэ 7х2х0,9", 3, 2099.86], [62, "СБПУ 10х2х0,9", 3, 2624.83], [63, "СБПУ 27х2х0,9", 3, 6419.18], [64, "СБЗПУ 14х2х0,9", 3, 3726.59], [65, "СБЗПУэ 10х2х0,9", 3, 2793.62], [66, "СБПУэ 10х2х0,9", 3, 2833.74], [67, "СБПУ 30х2х0,9", 3, 7079.43], [68, "СБЗПУ 19х2х0,9", 3, 4943.04], [69, "СБЗПУэ 12х2х0,9", 3, 3289.35], [70, "СБПУ 12х2х0,9", 3, 3077.11], [71, "СБПУэ 30х2х0,9", 3, 7278.98], [72, "СБЗПУ 24х2х0,9", 3, 6103.12], [73, "СБЗПУэ 14х2х0,9", 3, 3762.05], [74, "СБПУ 14х2х0,9", 3, 3524.3], [75, "СБЗПУ 3х2х0,9", 3, 1032.77], [76, "СБЗПУ 27х2х0,9", 3, 6829.98], [77, "СБЗПУэ 19х2х0,9", 3, 4957.91], [78, "СБПБбШп 19х2х0,9", 3, 4869.3], [79, "СБЗПБбШв 7х2х0,9", 3, 3093.95], [80, "СБВБбШвнг 7х2х0,9", 3, 2850.16], [81, "СБВГнг 4х2х0,9", 3, 1271.58], [82, "СБЗПБбШп 7х2х0,9", 3, 2989.62], [83, "СБПБбШп 24х2х0,9", 3, 5919.13], [84, "СБВГнг 3х0,9", 3, 612.17], [85, "СБВГнг 7х2х0,9", 3, 1962.36], [86, "РК 75-4-11", 4, 630.81], [87, "РК 75-7-11", 4, 1093.74], [88, "РК 75-9-13", 4, 1659.26], [89, "РК 50-11-13", 4, 3056.6], [90, "РК 75-4-12", 4, 619.09], [91, "РК 75-9-12", 4, 1637.27], [92, "РК 50-7-11", 4, 1377.67], [93, "АПВ 2,5", 5, 50.1], [94, "АПВ 10", 5, 194.32], [95, "АПВ 35", 5, 603.78], [96, "АПВ 95", 5, 1107.42], [97, "АПВ 4,0", 5, 71.02], [98, "АПВ 16", 5, 273.64], [99, "АПВ 50", 5, 800.25], [100, "6181Y BS 1х1,5", 5, 245.14], [101, "АПВ 6,0", 5, 95.97], [102, "АПВ 25", 5, 471.17], [103, "АПВ 70", 5, 1060.98], [104, "6242Y BS 2х2,5+1х1,5", 5, 961.44], [105, "ВПВ 6-0,380", 6, 1007.6], [106, "ПуВнг(С)-LS 1х1,0-450/750", 6, 158.42], [107, "ПуГВ 1х35,0", 6, 6010.78], [108, "ПуВнг-LS 1х95,0", 6, 13554.55], [109, "ВПВ 10-0,380", 6, 1687.44], [110, "ПуВнг(С) 1х1,0-450/750", 6, 156.91], [111, "ПуГВ 1х50,0", 6, 8506.77], [112, "ПуГВнг-LS 1х0,5", 6, 115.74], [113, "ВПВ 16-0,380", 6, 2529.91], [114, "ПуВнг(С)-LS 1х1,5-450/750", 6, 225.52], [115, "ПуГВ 1х70,0", 6, 10444.79], [116, "ПуГВнг-LS 1х0,75", 6, 154.27], [117, "ВПВ 25-0,380", 6, 3902.61], [118, "ПуВнг(С) 1х1,5-450/750", 6, 223.8], [119, "ПуГВ 1х95,0", 6, 14969.51], [120, "ПуВ 1х0,5-450/750", 6, 82.6], [121, "ВПВ 35-0,380", 6, 5231.92], [122, "ПуВнг(С)-LS 1х2,5-450/750", 6, 357.0], [123, "ПуГВ 1х185", 6, 27388.59], [124, "ПуВ 1х0,75-450/750", 6, 116.03], [125, "ВПП 2,5-0,380", 6, 475.1], [126, "ПуВнг(С) 1х2,5-450/750", 6, 354.98], [127, "ПуГВ 1х240", 6, 36092.95], [128, "ПуВ 1х1,0-450/750", 6, 153.76], [129, "ВПП 4-0,380", 6, 702.34], [130, "ПуВнг(С)-LS 1х4,0-450/750", 6, 572.83], [131, "ПуГВнг(С) 1х1,0-450/750", 6, 178.12], [132, "ПуВ 1х1,5-450/750", 6, 219.91], [133, "ВПП 6-0,380", 6, 989.26], [134, "ПуВнг(С) 1х4,0-450/750", 6, 569.96], [135, "ПуГВнг(С)-LS 1х1,0-450/750", 6, 179.93], [136, "ПуВ 1х35-450/750", 6, 5029.29], [137, "ВПП 10-0,380", 6, 1700.18], [138, "ПуВнг(С)-LS 1х6,0-450/750", 6, 840.39], [139, "ПуГВнг(С) 1х1,5-450/750", 6, 253.13], [140, "ПуВ 1х50-450/750", 6, 7109.06], [141, "ВПП 16-0,380", 6, 2469.89], [142, "ПуВнг(С) 1х6,0-450/750", 6, 837.07], [143, "ПуГВнг(С) 1х4,0-450/750", 6, 653.57], [144, "ПуВ 1х2,5-450/750", 6, 350.4], [145, "ВПП 25-0,380", 6, 3881.81], [146, "ПуВнг(С)-LS 1х10-450/750", 6, 1425.82], [147, "ПуГВнг(С)-LS 1х4,0-450/750", 6, 657.01], [148, "ПуВ 1х4,0-450/750", 6, 563.7], [149, "ВПП 35-0,380", 6, 5414.48], [150, "ПуВнг(С) 1х10-450/750", 6, 1420.49], [151, "ПуГВнг(С) 1х6,0-450/750", 6, 994.68], [152, "ПуВ 1х6,0-450/750", 6, 829.5], [153, "ВПП 50-0,380", 6, 7448.23], [154, "ПуВнг(C)-LS 1х16-450/750", 6, 2419.7], [155, "ПуГВнг(С)-LS 1х6,0-450/750", 6, 999.26], [156, "ПуВ 1х10-450/750", 6, 1423.82], [157, "ВПП 95-0,380", 6, 14440.49], [158, "ПуВнг(C) 1х16-450/750", 6, 2411.56], [159, "ПуГВнг(С) 1х10-450/750", 6, 1770.06], [160, "ПуВ 1х16-450/750", 6, 2335.38], [161, "ПуВ 1х0,5-450/750", 6, 82.6], [162, "ПуВнг(C)-LS 1х25-450/750", 6, 3738.68], [163, "ПуГВнг(С)-LS 1х10-450/750", 6, 1777.35], [164, "ПуВ 1х25-450/750", 6, 3646.27], [165, "ПуВ 1х0,75-450/750", 6, 116.03], [166, "ПуВнг(C) 1х25-450/750", 6, 3726.53], [167, "ПуГВнг(С)-LS 1х16-450/750", 6, 2507.48], [168, "ПуВ 1х35-450/750", 6, 5029.29], [169, "ПуВ 1х1,0-450/750", 6, 153.76], [170, "ПуВнг(C) 1х35-450/750", 6, 5115.48], [171, "ПуГВнг(С) 1х16-450/750", 6, 2498.14], [172, "ПуВ 1х120-450/750", 6, 16899.82], [173, "ПуВ 1х1,5-450/750", 6, 219.91], [174, "ПуВнг(C)-LS 1х35-450/750", 6, 5129.46], [175, "ПуГВнг(С) 1х70-450/750", 6, 11006.63], [176, "ПуВ 1х150-450/750", 6, 21142.26], [177, "ПуВ 1х2,5-450/750", 6, 350.4], [178, "ПуВнг(С) 1х50-450/750", 6, 7183.16], [179, "ПуГВнг(С)-LS 1х70-450/750", 6, 11032.58], [180, "ПуВ 1х185-450/750", 6, 26070.97], [181, "60227 IEC 01 class 1 1,5", 6, 218.79], [182, "60227 IEC 01 class 2 1,5", 6, 219.59], [183, "60227 IEC 01 class 2 16,0", 6, 2387.61], [184, "60227 IEC 01 class 2 95,0", 6, 13653.47], [185, "60227 IEC 01 class 1 2,5", 6, 351.25], [186, "60227 IEC 01 class 2 2,5", 6, 391.31], [187, "60227 IEC 01 class 2 25,0", 6, 3652.66], [188, "60227 IEC 01 class 2 120,0", 6, 17329.88], [189, "60227 IEC 01 class 1 4,0", 6, 562.07], [190, "60227 IEC 01 class 2 4,0", 6, 610.43], [191, "60227 IEC 01 class 2 35,0", 6, 5056.56], [192, "60227 IEC 01 class 2 150,0", 6, 21381.77], [193, "60227 IEC 01 class 1 6,0", 6, 828.08], [194, "60227 IEC 01 class 2 6,0", 6, 904.11], [195, "60227 IEC 01 class 2 50,0", 6, 7124.52], [196, "60227 IEC 71с 15х0,75", 6, 2449.16], [197, "60227 IEC 01 class 1 10,0", 6, 1381.48], [198, "60227 IEC 01 class 2 10,0", 6, 1567.0], [199, "60227 IEC 01 class 2 70,0", 6, 9853.84], [200, "АППВ 2х2,5", 7, 98.24], [201, "ПВС 2х1,5", 7, 571.02], [202, "ПВС 4х2,5", 7, 1650.78], [203, "ППВ 3х1,5", 7, 655.66], [204, "АППВ 2х4,0", 7, 144.5], [205, "ПВС 2х2,5", 7, 891.5], [206, "ПВС 4х4,0", 7, 2699.32], [207, "ППВ 3х2,5", 7, 1053.49], [208, "АППВ 2х6,0", 7, 196.43], [209, "ПВС 3х0,75", 7, 447.28], [210, "ПВС 4х6,0", 7, 4112.87], [211, "ШПС 2х0,5", 7, 231.04], [212, "АППВ 3х2,5", 7, 98.24], [213, "ПВС 3х1,5", 7, 807.2], [214, "ППВ 2х1,5", 7, 459.16], [215, "ШПС 3х0,5", 7, 320.12], [216, "ПВС 2х0,75", 7, 326.56], [217, "ПВС 3х2,5", 7, 1267.91], [218, "ППВ 2х2,5", 7, 708.7], [219, "ПВС 2х1,0", 7, 405.49], [220, "ПВС 4х1,5", 7, 1053.96], [221, "ППВ 2х4,0", 7, 1148.67], [222, "М 16", 8, 15501.65], [223, "М 240", 8, 15592.31], [224, "МГ 25", 8, 15710.26], [225, "МГ 300", 8, 15644.57], [226, "М 25", 8, 15491.19], [227, "М 300", 8, 15613.35], [228, "МГ 35", 8, 15708.41], [229, "МГ 400", 8, 15641.55], [230, "М 35", 8, 15567.06], [231, "М 400", 8, 15613.88], [232, "МГ 50", 8, 15680.46], [233, "МГ 500", 8, 15660.41], [234, "М 50", 8, 15490.57], [235, "МГ 1,5", 8, 16104.09], [236, "МГ 70", 8, 15750.46], [237, "МГЭ 240", 8, 14825.05], [238, "М 70", 8, 15550.12], [239, "МГ 2,5", 8, 15991.86], [240, "МГ 95", 8, 15735.53], [241, "МГЭ 300", 8, 15240.57], [242, "М 95", 8, 15626.01], [243, "МГ 4,0", 8, 15894.77], [244, "МГ 120", 8, 15675.22], [245, "МГЭ 400", 8, 15295.24], [246, "М 120", 8, 15542.24], [247, "МГ 6,0", 8, 16099.71], [248, "МГ 150", 8, 15656.63], [249, "МГЭ 500", 8, 15618.61], [250, "М 150", 8, 15563.12], [251, "МГ 10", 8, 15841.07], [252, "МГ 185", 8, 15653.12], [253, "М 185", 8, 15673.97], [254, "МГ 16", 8, 15755.74], [255, "МГ 240", 8, 15650.97], [256, "МФ 85", 9, 15417.61], [257, "МФ 100", 9, 15415.84], [258, "КМО d 8,0-16,0 мм", 24, 15343.96], [259, "А 16", 10, 4800.79], [260, "А 240", 10, 4366.61], [261, "АС 120/27", 10, 3456.24], [262, "АС 300/48", 10, 4281.76], [263, "А 25", 10, 4645.19], [264, "АС 25/4,2", 10, 3020.6], [265, "АС 125/20,4", 10, 3600.88], [266, "АС 300/66", 10, 3120.59], [267, "А 35", 10, 4583.29], [268, "АС 35/6,2", 10, 3546.49], [269, "АС 150/19", 10, 4076.29], [270, "АС 300/67", 10, 3180.32], [271, "А 50", 10, 4536.4], [272, "АС 50/8,0", 10, 3531.27], [273, "АС 150/24", 10, 3577.94], [274, "АС 330/43", 10, 3979.51], [275, "А 70", 10, 4504.25], [276, "АС 63/10,5", 10, 3419.53], [277, "АС 185/29", 10, 3465.19], [278, "АС 400/51", 10, 3837.12], [279, "А 95", 10, 4473.0], [280, "АС 70/11", 10, 3434.51], [281, "АС 185/43", 10, 3745.98], [282, "АС 400/18", 10, 4336.34], [283, "А 120", 10, 4459.96], [284, "АС 70/72", 10, 2082.75], [285, "АС 240/32", 10, 3929.39], [286, "АС 400/64", 10, 3646.4], [287, "А 150", 10, 4440.45], [288, "АС 95/16", 10, 3386.26], [289, "АС 240/39", 10, 3721.61], [290, "АС 400/93", 10, 3010.3], [291, "А 185", 10, 4428.68], [292, "АС 120/19", 10, 3931.25], [293, "АС 300/39", 10, 3850.15], [294, "АС 500/64", 10, 3761.23], [295, "ПВДПО 1,06", 11, 137.23], [296, "ПВДПО 1,80", 11, 380.59], [297, "ПВДПО 3,18", 11, 990.16], [298, "ПВДПО 5,30", 11, 2538.44], [299, "ПВДПО 1,08", 11, 142.89], [300, "ПВДПО 2,00", 11, 462.35], [301, "ПВДПО 3,54", 11, 1204.09], [302, "ПВДПО 2,12", 11, 521.72], [303, "ПВДПО 1,18", 11, 169.53], [304, "ПВДПО 2,36", 11, 640.76], [305, "ПВДПО 3,75", 11, 1343.13], [306, "ПВДПО 1х1,1", 11, 146.64], [307, "ПВДПО 1,40", 11, 234.42], [308, "ПВДПО 2,50", 11, 715.97], [309, "ПВДПО 4,50", 11, 1894.94], [310, "ПВДПО 1х1,3", 11, 203.07], [311, "ПРППМок 2х0,9", 23, 277.31], [312, "ПРППМ 2х1,2", 23, 445.13], [313, "ПРПВМ 2х1,2", 23, 423.02], [314, "ПКСВ 2х0,4", 22, 60.15], [315, "ПРППМ 2х0,9", 23, 272.45], [316, "ПРПВМ 2х0,9", 23, 267.92], [317, "ПКСВ 2х0,5", 22, 75.3], [318, "ТПВ 10х2х0,4", 23, 759.35], [319, "ТППэп 300х2х0,4", 23, 15764.54], [320, "ТППБбШп 30х2х0,4", 23, 2616.89], [321, "ТППБбШп 400х2х0,5", 22, 35166.85], [322, "ТПВ 20х2х0,4", 23, 1291.39], [323, "ТППэп 400х2х0,4", 23, 20548.9], [324, "ТППБбШп 50х2х0,4", 23, 4258.78], [325, "ТППБбШп 500х2х0,5", 22, 44266.95], [326, "ТПВ 30х2х0,4", 23, 1802.82], [327, "ТППэп 500х2х0,4", 23, 25773.84], [328, "ТППБбШп 100х2х0,4", 23, 7899.06], [329, "ТППБбШп 600х2х0,5", 22, 50806.56], [330, "ТПВ 50х2х0,4", 23, 2900.44], [331, "ТППэп 600х2х0,4", 23, 30656.02], [332, "ТППБбШп 150х2х0,4", 23, 10590.83], [333, "ТППэпБбШп 10х2х0,5", 22, 1775.84], [334, "ТПВ 100х2х0,4", 23, 5475.71], [335, "ТПП 10х2х0,5", 23, 1044.3], [336, "ТППБбШп 200х2х0,4", 23, 13320.07], [337, "ТППэпБбШп 20х2х0,5", 22, 2926.48], [338, "ТПВ 10х2х0,5", 23, 1045.73], [339, "ТПП 20х2х0,5", 23, 1895.84], [340, "ТППБбШп 300х2х0,4", 23, 18654.35], [341, "ТППэпБбШп 30х2х0,5", 22, 3990.92], [342, "ТПВ 20х2х0,5", 23, 1835.65], [343, "ТПП 30х2х0,5", 23, 2643.79], [344, "ТППБбШп 400х2х0,4", 23, 24312.01], [345, "ТППэпБбШп 50х2х0,5", 22, 5806.33], [346, "ТПВ 30х2х0,5", 23, 2627.35], [347, "ТПП 50х2х0,5", 23, 4248.27], [348, "ТППБбШп 500х2х0,4", 23, 29585.93], [349, "ТППэпБбШп 100х2х0,5", 22, 10390.18], [350, "ТПВ 50х2х0,5", 23, 4229.96], [351, "ТПП 100х2х0,5", 23, 8157.6], [352, "ТППБбШп 600х2х0,4", 23, 34798.23], [353, "ТППэпБбШп 150х2х0,5", 22, 14893.24], [354, "ТПВ 100х2х0,5", 23, 8184.71], [355, "ТПП 150х2х0,5", 23, 12021.84], [356, "ТППэпБбШп 10х2х0,4", 23, 1383.82], [357, "ТППэпБбШп 200х2х0,5", 22, 18965.09], [358, "ТПП 10х2х0,4", 23, 754.1], [359, "ТПП 200х2х0,5", 23, 15811.06], [360, "ТППэпБбШп 20х2х0,4", 23, 1990.8], [361, "ТППэпБбШп 300х2х0,5", 22, 27328.83], [362, "ТПП 20х2х0,4", 23, 1334.81], [363, "ТПП 300х2х0,5", 23, 23400.25], [364, "ТППэпБбШп 30х2х0,4", 23, 2756.36], [365, "ТППэпБбШп 400х2х0,5", 22, 35420.08], [366, "ТПП 30х2х0,4", 23, 1807.57], [367, "ТПП 400х2х0,5", 23, 30742.02], [368, "ТППэпБбШп 50х2х0,4", 23, 4286.82], [369, "ТППэпБбШп 500х2х0,5", 22, 43494.84], [370, "ТПП 50х2х0,4", 23, 2902.4], [371, "ТПП 500х2х0,5", 23, 38400.5], [372, "ТППэпБбШп 100х2х0,4", 23, 7376.71], [373, "ТППэпБбШп 600х2х0,5", 22, 51227.1], [374, "ТПП 100х2х0,4", 23, 5533.22], [375, "ТПП 600х2х0,5", 23, 45697.48], [376, "ТППэпБбШп 150х2х0,4", 23, 10660.72], [377, "ТППэпЗ 10х2х0,4", 22, 805.16], [378, "ТПП 150х2х0,4", 23, 8236.58], [379, "ТППэп 10х2х0,5", 23, 1066.17], [380, "ТППэпБбШп 200х2х0,4", 23, 13397.26], [381, "ТППэпЗ 20х2х0,4", 22, 1383.0], [382, "ТПП 200х2х0,4", 23, 10723.12], [383, "ТППэп 20х2х0,5", 23, 1888.37], [384, "ТППэпБбШп 300х2х0,4", 23, 18751.48], [385, "ТППэпЗ 30х2х0,4", 22, 1939.78], [386, "ТПП 300х2х0,4", 23, 15683.56], [387, "ТППэп 30х2х0,5", 23, 2676.83], [388, "ТППэпБбШп 400х2х0,4", 23, 24415.4], [389, "ТППэпЗ 50х2х0,4", 22, 3183.39], [390, "ТПП 400х2х0,4", 23, 20344.82], [391, "ТППэп 50х2х0,5", 23, 4281.77], [392, "ТППэпБбШп 500х2х0,4", 23, 29707.05], [393, "ТППэпЗ 100х2х0,4", 22, 5867.49], [394, "ТПП 500х2х0,4", 23, 25702.03], [395, "ТППэп 100х2х0,5", 23, 8236.97], [396, "ТППэпБбШп 600х2х0,4", 23, 34927.91], [397, "ТППэпЗ 150х2х0,4", 22, 8299.28], [398, "ТПП 600х2х0,4", 23, 30514.05], [399, "ТППэп 150х2х0,5", 23, 12081.92], [400, "ТППБбШп 10х2х0,5", 23, 1740.8], [401, "ТППэпЗ 200х2х0,4", 22, 11264.84], [402, "ТППэп 10х2х0,4", 23, 764.04], [403, "ТППэп 200х2х0,5", 23, 15879.21], [404, "ТППБбШп 20х2х0,5", 23, 2854.12], [405, "ТППэпЗ 300х2х0,4", 22, 16752.5], [406, "ТППэп 20х2х0,4", 23, 1314.12], [407, "ТППэп 300х2х0,5", 23, 23483.18], [408, "ТППБбШп 30х2х0,5", 23, 3939.04], [409, "ТППэпЗ 10х2х0,5", 22, 1105.16], [410, "ТППэп 30х2х0,4", 23, 1829.5], [411, "ТППэп 400х2х0,5", 23, 30833.15], [412, "ТППБбШп 50х2х0,5", 23, 5754.89], [413, "ТППэпЗ 20х2х0,5", 22, 1968.03], [414, "ТППэп 50х2х0,4", 23, 2950.37], [415, "ТППэп 500х2х0,5", 23, 38506.12], [416, "ТППБбШп 100х2х0,5", 23, 10192.75], [417, "ТППэпЗ 30х2х0,5", 22, 2768.18], [418, "ТППэп 100х2х0,4", 23, 5571.54], [419, "ТППэп 600х2х0,5", 23, 45810.95], [420, "ТППБбШп 150х2х0,5", 23, 14778.19], [421, "ТППэпЗ 50х2х0,5", 22, 4511.1], [422, "ТППэп 150х2х0,4", 23, 8297.11], [423, "ТППБбШп 10х2х0,4", 23, 1383.38], [424, "ТППБбШп 200х2х0,5", 23, 18819.24], [425, "ТППэпЗ 100х2х0,5", 22, 8617.47], [426, "ТППэп 200х2х0,4", 23, 10791.5], [427, "ТППБбШп 20х2х0,4", 23, 2032.22], [428, "ТППБбШп 300х2х0,5", 23, 27119.01], [429, "ТППэпЗ 50х2х0,64", 22, 6751.71], [430, "ПУН 1х1,5", 12, 222.08], [431, "АППБН 2х2,5", 12, 91.9], [432, "АПУНП 2х2,5", 12, 130.99], [433, "ПУГНП 2х2,5", 12, 875.17], [434, "ПУН 1х2,5", 12, 351.91], [435, "АППБН 2х4,0", 12, 140.86], [436, "АПУНП 2х4,0", 12, 258.45], [437, "ПУГНП 3х1,5", 12, 759.0], [438, "ПУН 1х4,0", 12, 569.05], [439, "ПУНП 2х1,0", 12, 341.66], [440, "АПУНП 2х6,0", 12, 328.99], [441, "ПУГНП 3х2,5", 12, 1096.75], [442, "ПУН 1х6,0", 12, 834.08], [443, "ПУНП 2х1,5", 12, 473.3], [444, "КВТ-1", 12, 431.73], [445, "ППС 2х0,2", 12, 106.8], [446, "АПУН 1х2,5", 12, 51.39], [447, "ПУНП 2х2,5", 12, 740.3], [448, "ПУГНП 2х0,35", 12, 158.45], [449, "ППС 2х0,5", 12, 200.34], [450, "АПУН 1х4,0", 12, 75.41], [451, "ПУНП 2х4,0", 12, 1177.83], [452, "ПУГНП 2х0,5", 12, 203.76], [453, "ТРБН 2х0,12", 12, 85.99], [454, "ППБН 2х1,5", 12, 441.01], [455, "ПУНП 3х1,5", 12, 703.11], [456, "ПУГНП 2х0,75", 12, 286.93], [457, "ШВП-1 2х0,75", 12, 248.16], [458, "ППБН 2х2,5", 12, 723.58], [459, "ПУНП 3х1,0", 12, 495.27], [460, "ПУГНП 2х1,0", 12, 353.83], [461, "ППБН 2х4,0", 12, 1158.17], [462, "ПУНП 3х2,5", 12, 1104.79], [463, "ПУГНП 2х1,5", 12, 510.16], [464, "ВП 2х0,7", 12, 141.31], [465, "КГ 3х4-0,66", 14, 2556.31], [466, "КГ 3х240+1х120-0,66", 14, 138288.48], [467, "КГ 1х150-1", 14, 24284.18], [468, "КГ 3х150+1х50-1", 14, 87312.42], [469, "КГ 4х2,5-0,66", 14, 2291.06], [470, "КГ 2х2,5-0,66", 14, 1260.0], [471, "КГ 2х2,5-1", 14, 1746.37], [472, "КГ 3х185+1х95-1", 14, 107537.56], [473, "КГ 4х4-0,66", 14, 3299.84], [474, "КГ 3х2,5-0,66", 14, 1768.59], [475, "КГ 2х4-1", 14, 2242.74], [476, "КГ 4х1,5-1", 14, 2001.47], [477, "КГ 4х6-0,66", 14, 4978.06], [478, "КГ 5х2,5-0,66", 14, 2857.9], [479, "КГ 2х6-1", 14, 3092.34], [480, "КГ 10х1,5-1", 14, 4614.96], [481, "КГ 4х10-0,66", 14, 8579.21], [482, "КГ 24х2,5-0,66", 14, 13266.71], [483, "КГ 2х10-1", 14, 5226.47], [484, "КГ 4х2,5-1", 14, 2866.11], [485, "КГ 4х16-0,66", 14, 11824.99], [486, "КГ 30х2,5-0,66", 14, 16182.99], [487, "КГ 2х16-1", 14, 6788.49], [488, "КГ 7х2,5-1", 14, 4643.02], [489, "КГ 4х25-0,66", 14, 18012.52], [490, "КГ 32х2,5-0,66", 14, 16898.91], [491, "КГ 2х25-1", 14, 10384.91], [492, "КГ 10х2,5-1", 14, 6398.84], [493, "КГ 4х35-0,66", 14, 24818.14], [494, "КГ 37х2,5-0,66", 14, 19857.08], [495, "КГ 2х35-1", 14, 14901.52], [496, "КГ 4х4-1", 14, 3842.85], [497, "КГ 4х50-0,66", 14, 36582.76], [498, "КГ 2х4-0,66", 14, 1833.68], [499, "КГ 2х50-1", 14, 20730.66], [500, "КГ 4х6-1", 14, 5823.23], [501, "КГ 4х70-0,66", 14, 49379.51], [502, "КГ 5х4-0,66", 14, 4189.26], [503, "КГ 2х70-1", 14, 27340.76], [504, "КГ 4х10-1", 14, 9316.18], [505, "КГ 4х95-0,66", 14, 66519.71], [506, "КГ 4х1,5-0,66", 14, 1468.56], [507, "КГ 2х95-1", 14, 36659.81], [508, "КГ 4х16-1", 14, 12692.72], [509, "КГ 1х2,5-0,66", 14, 568.34], [510, "КГ 2х1,5-0,66", 14, 830.1], [511, "КГ 2х120-1", 14, 44626.71], [512, "КГ 4х25-1", 14, 19067.09], [513, "КГ 1х4-0,66", 14, 810.01], [514, "КГ 3х1,5-0,66", 14, 1180.61], [515, "КГ 2х150-1", 14, 56158.71], [516, "КГ 4х50-1", 14, 37740.23], [517, "КГ 1х6-0,66", 14, 1220.37], [518, "КГ 5х1,5-0,66", 14, 1828.78], [519, "КГ 3х2,5-1", 14, 2269.68], [520, "КГ 4х35-1", 14, 27235.86], [521, "КГ 1х10-0,66", 14, 2020.82], [522, "КГ 7х1,5-0,66", 14, 2571.06], [523, "КГ 3х16-1", 14, 9880.76], [524, "КГ 4х70-1", 14, 50688.52], [525, "КГ 1х16-0,66", 14, 2779.78], [526, "КГ 10х1,5-0,66", 14, 3906.31], [527, "КГ 3х25-1", 14, 14781.25], [528, "КГ 4х95-1", 14, 67928.46], [529, "КГ 1х25-0,66", 14, 4320.74], [530, "КГ 10х2,5-0,66", 14, 5601.78], [531, "КГ 3х35-1", 14, 20801.79], [532, "КГ 4х120-1", 14, 84147.17], [533, "КГ 1х35-0,66", 14, 6057.81], [534, "КГ 14х1,5-0,66", 14, 4983.42], [535, "КГ 3х50-1", 14, 28986.24], [536, "КГ 4х150-1", 14, 104619.78], [537, "КГ 1х50-0,66", 14, 8383.16], [538, "КГ 18х1,5-0,66", 14, 6294.45], [539, "КГ 3х70-1", 14, 38596.2], [540, "КГЭ 3х25+1х10-6", 14, 20264.53], [541, "КГ 1х70-0,66", 14, 11424.17], [542, "КГ-ХЛ 3х120+1х35-0,66", 14, 69078.75], [543, "КГ 3х4+1х2,5-1", 14, 3731.45], [544, "КГЭ 3х35+1х10-6", 14, 27029.69], [545, "КГ 1х95-0,66", 14, 15347.44], [546, "КГ 1х2,5-1", 14, 664.75], [547, "КГ 3х6+1х4-1", 14, 5197.6], [548, "КГЭ 3х50+1х16-6", 14, 36149.98], [549, "КГ 1х120-0,66", 14, 19182.48], [550, "КГ 1х4-1", 14, 947.71], [551, "КГ 3х10+1х6-1", 14, 8256.01], [552, "КГЭ 3х70+1х16-6", 14, 47249.97], [553, "КГ 3х2,5+1х1,5-0,66", 14, 2127.44], [554, "КГ 1х6-1", 14, 1362.95], [555, "КГ 3х16+1х6-1", 14, 10798.43], [556, "КГЭ 3х95+1х25-6", 14, 62542.99], [557, "КГ 3х4+1х2,5-0,66", 14, 3138.38], [558, "КГ 1х10-1", 14, 2126.14], [559, "КГ 3х25+1х10-1", 14, 16391.21], [560, "КГЭ 3х120+1х35-6", 14, 76300.62], [561, "КГ 3х6+1х4-0,66", 14, 4565.94], [562, "КГ 1х16-1", 14, 2865.81], [563, "КГ 3х35+1х10-1", 14, 22637.46], [564, "КГЭ 3х150+1х50-6", 14, 92972.58], [565, "КГ 3х10+1х6-0,66", 14, 7628.35], [566, "КГ 1х25-1", 14, 4182.36], [567, "КГ 3х50+1х16-1", 14, 31597.54], [568, "КГЭ 3х16+1х6+1х6-6", 14, 15583.33], [569, "КГ 3х16+1х6-0,66", 14, 10056.33], [570, "КГ 1х35-1", 14, 6181.64], [571, "КГ 3х70+1х25-1", 14, 43058.08], [572, "КГЭ 3х35+1х10+1х6-6", 14, 31476.73], [573, "КГ 3х25+1х10-0,66", 14, 15396.7], [574, "КГ 1х50-1", 14, 8578.03], [575, "КГ 3х95+1х35-1", 14, 57703.37], [576, "КГЭ 3х50+1х16+1х10-6", 14, 36250.08], [577, "КГ 3х35+1х10-0,66", 14, 21954.25], [578, "КГ 1х70-1", 14, 11610.45], [579, "КГ 3х120+1х35-1", 14, 70087.42], [580, "КГЭ 3х70+1х16+1х10-6", 14, 49623.56], [581, "КГ 3х50+1х16-0,66", 14, 30676.11], [582, "КГ 1х95-1", 14, 15607.09], [583, "КГ 3х120+3х10-1", 14, 67629.38], [584, "КГЭ 3х120+1х35+1х10-6", 14, 77348.11], [585, "КГ 3х70+1х25-0,66", 14, 41492.64], [586, "КГ 1х120-1", 14, 19548.5], [587, "КГ 3х120+3х25-1", 14, 68061.56], [588, "КОГВЭШ 3х2,5+1х2,5+1х2,5-0,66", 14, 3042.67], [589, "КПБК 3х10", 15, 6247.52], [590, "КПБК 3х25", 15, 13227.78], [591, "КПБП 3х16", 15, 8588.13], [592, "КПБК 3х16", 15, 8971.98], [593, "КПБП 3х10", 15, 5941.61], [594, "КПБП 3х25", 15, 12673.72], [595, "ППСРВМ 1х2,5-0,66", 16, 502.79], [596, "ППСРВМ 1х70-0,66", 16, 11553.18], [597, "ППСРВМ 1х4,0-4", 16, 1027.2], [598, "ППСРВМ 1х95-4", 16, 15982.56], [599, "ППСРВМ 1х4,0-0,66", 16, 778.69], [600, "ППСРВМ 1х95-0,66", 16, 14920.65], [601, "ППСРВМ 1х6,0-4", 16, 1450.3], [602, "ППСРВМ 1х120-4", 16, 19913.19], [603, "ППСРВМ 1х6,0-0,66", 16, 1170.91], [604, "ППСРВМ 1х120-0,66", 16, 19395.7], [605, "ППСРВМ 1х10-4", 16, 2108.29], [606, "ППСРВМ 1х150-4", 16, 24620.19], [607, "ППСРВМ 1х10-0,66", 16, 1938.65], [608, "ППСРВМ 1х150-0,66", 16, 24039.92], [609, "ППСРВМ 1х16-4", 16, 3165.31], [610, "ППСРВМ 1х185-4", 16, 30133.33], [611, "ППСРВМ 1х16-0,66", 16, 2830.47], [612, "ППСРВМ 1х185-0,66", 16, 28664.73], [613, "ППСРВМ 1х25-4", 16, 4565.53], [614, "ППСРВМ 1х240-4", 16, 38858.99], [615, "ППСРВМ 1х25-0,66", 16, 4245.27], [616, "ППСРВМ 1х240-0,66", 16, 38153.9], [617, "ППСРВМ 1х35-4", 16, 6515.54], [618, "ППСРВМ 1х300-4", 16, 48550.5], [619, "ППСРВМ 1х35-0,66", 16, 6098.17], [620, "ППСРВМ 1х300-0,66", 16, 47735.62], [621, "ППСРВМ 1х50-4", 16, 9003.39], [622, "ППСРВМэ 1х95-4", 16, 16830.18], [623, "ППСРВМ 1х50-0,66", 16, 8199.01], [624, "ППСРВМ 1х2,5-4", 16, 780.81], [625, "ППСРВМ 1х70-4", 16, 11613.82], [626, "ППСРВМэ 1х240-4", 16, 40144.79], [627, "АПвВ 1х240/25-12/20(24)Kv", 17, 10478.53], [628, "ПвВГ 4х10ок-1", 17, 6276.57], [629, "ПвПу 1х50/16-3,6/6(7,2)kV", 17, 11032.92], [630, "АПвПу 1х50/16 - 3,6/6 (7,2)kV", 17, 4848.11], [631, "АПвВ 1х150/25-6/10(12)", 17, 7840.21], [632, "ПвВГ 2х25мк-1", 17, 8156.51], [633, "ПвПу 1х70/16-3,6/6(7,2)kV", 17, 13973.41], [634, "АПвПу 1х70/16 - 3,6/6 (7,2)kV", 17, 5204.94], [635, "АПвВ 1х120/16-6/10(12)", 17, 6022.1], [636, "ПвВГ 4х16мк-1", 17, 10070.46], [637, "ПвПу 1х95/16-3,6/6(7,2)kV", 17, 17553.37], [638, "АПвПу 1х95/16 - 3,6/6 (7,2)kV", 17, 5743.17], [639, "АПвВ 1х95/16-6/10(12)", 17, 5515.47], [640, "ПвВГ 1х16мк-1", 17, 2463.14], [641, "ПвПу 1х120/16-3,6/6(7,2)kV", 17, 21047.33], [642, "АПвПу 1х120/16 - 3,6/6 (7,2)kV", 17, 6234.72], [643, "АПвВ 1х70/16-6/10(12)", 17, 4992.04], [644, "ПвВГ 4х25мк-1", 17, 15319.43], [645, "ПвПу 1х150/25-3,6/6(7,2)kV", 17, 26724.27], [646, "АПвПу 1х150/25 - 3,6/6 (7,2)kV", 17, 8062.21], [647, "АПвВ 1х50/16-6/10(12)", 17, 4623.56], [648, "ПвВГ 4х95мс-1", 17, 54557.7], [649, "ПвПу 1х185/25-3,6/6(7,2)kV", 17, 32284.85], [650, "АПвПу 1х185/25 - 3,6/6 (7,2)kV", 17, 8727.65], [651, "АПвВ 1х300/25-6/10(12)", 17, 10557.51], [652, "ПвВГ 4х185мк-1", 17, 107606.41], [653, "ПвПу 1х240/25-3,6/6(7,2)kV", 17, 40615.58], [654, "АПвПу 1х240/25 - 3,6/6 (7,2)kV", 17, 9653.42], [655, "АПвВ 1х185/25-6/10(12)", 17, 8526.34], [656, "ПвВГ 5х16мк-1", 17, 12450.91], [657, "ПвПу 1х300/25-3,6/6(7,2)kV", 17, 50326.79], [658, "АПвПу 1х300/25 - 3,6/6 (7,2)kV", 17, 10859.26], [659, "АПвВ 1х240/25-6/10(12)", 17, 9428.03], [660, "ПвВГ 4х6,0ок-1", 17, 3799.9], [661, "ПвПу 1х50/16 - 6/10 (12)kV", 17, 11264.62], [662, "АПвПу 1х50/16-6/10(12)", 17, 5080.53], [663, "АПвВнг(А) 1х70/16-6/10(12)", 17, 5123.73], [664, "ПвВГ 1х400мк-1", 17, 58780.59], [665, "ПвПу 1х70/16 - 6/10 (12)kV", 17, 14196.07], [666, "АПвПу 1х70/16-6/10(12)", 17, 5437.37], [667, "АПвВнг(А)-LS 1х70/16-6/10(12)", 17, 5184.18], [668, "ПвВГ 4х35мк-1", 17, 21144.71], [669, "ПвПу 1х95/16 - 6/10 (12)kV", 17, 17737.9], [670, "АПвПу 1х95/16-6/10(12)", 17, 5995.81], [671, "АПвВнг(С)-LS 1х95/25-6/10(12)", 17, 7073.2], [672, "ПвВГ 4х120мс-1", 17, 70507.47], [673, "ПвПу 1х120/16 - 6/10 (12)kV", 17, 21309.77], [674, "АПвПу 1х120/16-6/10(12)", 17, 6509.67], [675, "АПвВнг(А) 1х95/16-6/10(12)", 17, 5690.06], [676, "ПвВГ 4х150мс-1", 17, 87658.61], [677, "ПвПу 1х150/25 - 6/10 (12)kV", 17, 27009.96], [678, "АПвПу 1х150/25-6/10(12)", 17, 8360.76], [679, "АПвВнг(С) 1х95/25-6/10(12)", 17, 7003.22], [680, "ПвВГ 1х240мк-1", 17, 34529.27], [681, "ПвПу 1х185/25 - 6/10 (12)kV", 17, 32595.29], [682, "АПвПу 1х185/25-6/10(12)", 17, 9051.72], [683, "АПвВнг(А)-LS 1х95/16-6/10(12)", 17, 5759.65], [684, "ПвВГ 1х4,0ок-1", 17, 629.66], [685, "ПвПу 1х240/25-6/10(12)kV", 17, 40906.9], [686, "АПвПу 1х240/25-6/10(12)", 17, 9951.24], [687, "АПвВнг(А) 1х120/16-6/10(12)", 17, 6217.52], [688, "ПвВГ 4х240мк-1", 17, 139873.71], [689, "ПвПу 1х300/25-6/10(12)kV", 17, 50740.84], [690, "АПвПу 1х300/25-6/10(12)", 17, 11095.69], [691, "АПвВнг(С)-LS 1х120/16-6/10(12)", 17, 6295.69], [692, "ПвВГ 4х4,0ок-1", 17, 2719.73], [693, "ПвПу 1х50/16-8,7/15(17,5)kV", 17, 11674.34], [694, "АПвПу 1х50/16-8,7/15(17,5)kV", 17, 5532.61], [695, "АПвВнг(С) 1х120/35-6/10(12)", 17, 8935.31], [696, "ПвВГ 1х300 мк-1", 17, 42748.07], [697, "ПвПу 1х70/16-8,7/15(17,5)kV", 17, 14668.74], [698, "АПвПу 1х70/16-8,7/15(17,5)kV", 17, 5928.16], [699, "АПвВнг(С)-LS 1х120/35-6/10(12)", 17, 9013.9], [700, "ПвВГ 2х1,5ок-1", 17, 764.09], [701, "ПвПу 1х95/16-8,7/15(17,5)kV", 17, 18246.08], [702, "АПвПу 1х95/16-8,7/15(17,5)kV", 17, 6526.96], [703, "АПвВнг(А) 1х150/25-6/10(12)", 17, 8050.61], [704, "ПвВГ 3х10(мк) -1", 17, 5154.96], [705, "ПвПу 1х120/16-8,7/15(17,5)kV", 17, 21843.58], [706, "АПвПу 1х120/16-8,7/15(17,5)kV", 17, 7066.84], [707, "АПвВнг(А)-LS 1х150/25-6/10(12)", 17, 8134.51], [708, "ПвВГ 3х1,5ок-1", 17, 984.0], [709, "ПвПу 1х150/25-8,7/15(17,5)kV", 17, 27581.22], [710, "АПвПу 1х150/25-8,7/15(17,5)kV", 17, 8955.72], [711, "АПвВнг(А) 1х185/25-6/10(12)", 17, 8760.32], [712, "ПвВГ 3х2,5ок-1", 17, 1413.87], [713, "ПвПу 1х185/25-8,7/15(17,5)kV", 17, 33192.0], [714, "АПвПу 1х185/25-8,7/15(17,5)kV", 17, 9675.53], [715, "АПвВнг(А) 1х185/95-6/10(12)", 17, 18098.96], [716, "ПвВГ 3х10мк(РЕ) -1", 17, 5155.8], [717, "ПвПу 1х240/25-8,7/15(17,5)kV", 17, 41545.42], [718, "АПвПу 1х240/25-8,7/15(17,5)kV", 17, 10613.29], [719, "АПвВнг(А)-LS 1х185/95-6/10(12)", 17, 18194.6], [720, "ПвВГ 3х4,0ок-1", 17, 2133.55], [721, "ПвПу 1х300/25-8,7/15(17,5)kV", 17, 51247.29], [722, "АПвПу 1х300/25-8,7/15(17,5)kV", 17, 11805.03], [723, "АПвВнг(А)-LS 1х185/70-6/10(12)", 17, 14909.79], [724, "ПвВГ 3х6,0ок-1", 17, 2922.54], [725, "ПвПу 1х50/16-12/20(24)kV", 17, 12039.23], [726, "АПвПу 1х50/16-12/20(24)kV", 17, 5915.9], [727, "АПвВнг(А)-LS 1х185/25-6/10(12)", 17, 8853.91], [728, "ПвВГ 3х185 мс -1", 17, 81534.55], [729, "ПвПу 1х70/16-12/20(24)kV", 17, 15059.25], [730, "АПвПу 1х70/16-12/20(24)kV", 17, 6333.45], [731, "АПвВнг(А) 1х185/70-6/10(12)", 17, 14814.15], [732, "ПвВГ 3х120мс+1х70мк -1", 17, 63252.9], [733, "ПвПу 1х95/16-12/20(24)kV", 17, 18657.38], [734, "АПвПу 1х95/16-12/20(24)kV", 17, 6957.05], [735, "АПвВнг(С)-LS 1х240/50-6/10(12)", 17, 13222.18], [736, "ПвВГ 4х16мк(РЕ) -1", 17, 10005.84], [737, "ПвПу 1х120/16-12/20(24)kV", 17, 22278.24], [738, "АПвПу 1х120/16-12/20(24)kV", 17, 7521.25], [739, "АПвВнг(С) 1х240/50-6/10(12)", 17, 13114.26], [740, "ПвВГ 4х16(мк) -1", 17, 10005.09], [741, "ПвПу 1х150/25-12/20(24)kV", 17, 28036.44], [742, "АПвПу 1х150/25-12/20(24)kV", 17, 9431.63], [743, "АПвВнг(А)-LS 1х240/25-6/10(12)", 17, 9797.44], [744, "ПвВГ 4х35(мк)-1", 17, 21144.71], [745, "ПвПу 1х185/25-12/20(24)kV", 17, 33670.02], [746, "АПвПу 1х185/25-12/20(24)kV", 17, 10175.56], [747, "АПвВнг(А) 1х240/25-6/10(12)", 17, 9691.67], [748, "ПвВГ 4х35мк(РЕ)-1", 17, 21146.13], [749, "ПвПу 1х240/25-12/20(24)kV", 17, 42054.59], [750, "АПвПу 1х240/25-12/20(24)kV", 17, 11150.83], [751, "АПвВнг(А)-LS 1х300/25-6/10(12)", 17, 10978.75], [752, "ПвВГ 4х50(мк)-1", 17, 28951.52], [753, "ПвПу 1х300/25-12/20(24)kV", 17, 51794.22], [754, "АПвПу 1х300/25-12/20(24)kV", 17, 12376.83], [755, "ПвПнг(С)-HF 3х50/16-6/10(12)", 17, 33611.33], [756, "ПвБВнг(С)-LS 3х95/35-6/10(12)", 17, 56624.38], [757, "ПвБШвнг(С)-FRLS 3х16мк-1", 17, 6301.3], [758, "КПвКШвнг 5х2,5 мк-0,66", 17, 3009.14], [759, "ПвПнг(С)-HF 3х70/16-6/10(12)", 17, 42422.13], [760, "ПвБВнг(А)-LS 3х120/50- 6/10(12)", 17, 70163.49], [761, "ПвБШвнг(С)-FRLS 5х10ок-1", 17, 9126.37], [762, "КПвКШвнг 6х2,5 мк-0,66", 17, 3489.16], [763, "ПвПнг(С)-HF 3х95/16-6/10(12)", 17, 53673.06], [764, "ПвБШвнг(С) 3х4,0ок-1", 17, 2677.56], [765, "ПвБШвнг(С)-FRLS 4х10ок-1", 17, 7497.37], [766, "КПвКШвнг 7х2,5 мк-0,66", 17, 3905.66], [767, "ПвПнг(С)-HF 3х120/16-6/10(12)", 17, 64888.75], [768, "ПвБШвнг(С) 3х6,0ок-1", 17, 3561.89], [769, "ПвБШвнг(С)-FRLS 3х10ок-1", 17, 5895.81], [770, "КПвКШвнг(А)-LS 10х1,5(ок)", 17, 3267.81], [771, "ПвПнг(С)-HF 3х150/25-6/10(12)", 17, 80156.99], [772, "ПвБШвнг(С) 3х16мк-1", 17, 8562.34], [773, "ПвБШвнг(С)-FRLS 2х2,5ок-1", 17, 1776.24], [774, "КПвКШвнг(А)-LS 12х1,5(ок)", 17, 3967.24], [775, "ПвПнг(С)-HF 3х185/25-6/10(12)", 17, 97388.64], [776, "ПвБШвнг(С) 3х10ок-1", 17, 5582.83], [777, "ПвБШвнг(С)-FRLS 2х6,0ок-1", 17, 2898.63], [778, "КПвКШвнг(А)-LS 16х1,5(ок)", 17, 4994.69], [779, "ПвПнг(С)-HF 3х240/25-6/10(12)", 17, 123149.19], [780, "ПвБШвнг(С) 3х25мк-1", 17, 12717.78], [781, "ПвБШвнг(С)-FRLS 3х6,0ок-1", 17, 3798.99], [782, "ПвПГнг(С)-FRHF 1х150мк-1", 17, 22271.11], [783, "ПвПнг(С)-HF 3х300/25-6/10(12)", 17, 153049.1], [784, "ПвБШвнг(С) 3х50мк-1", 17, 23126.96], [785, "ПвБШвнг(С)-FRLS 2х10ок-1", 17, 4417.18], [786, "ПвКаШпнг-FRHF 1х120 мк-1", 17, 18249.91], [787, "ПвБВнг(С)-LS 3х50/16-6/10(12)", 17, 34055.23], [788, "ПвБШвнг(С) 3х35мк-1", 17, 17150.8], [789, "ПвБШв 5х35мк-1", 17, 27693.59], [790, "ПвКаШпнг-FRHF 1х240 мк-1", 17, 36374.72], [791, "ПвБВнг(С)-LS 3х70/25-6/10(12)", 17, 44484.26], [792, "ПвБШвнг(С) 3х95мс-1", 17, 44091.7], [793, "ПвБШв 5х50мс-1", 17, 40470.85], [794, "ПвКШпнг-FRHF 4х16 мк-1", 17, 11313.91], [795, "АВВГ 3х4,0ок+1х2,5ок(N)-0,66", 18, 706.34], [796, "АВВГ 3х185мс-1", 18, 9659.31], [797, "АВВГнг(А)-LS 3х50мс-1", 18, 3515.41], [798, "АВВГнг(А)-LS 3х50мс+1х25мк-1", 18, 4133.8], [799, "АВВГ 3х6,0ок+1х4,0ок(N)-0,66", 18, 844.81], [800, "АВВГ 3х300мс-1", 18, 15064.62], [801, "АВВГнг(А)-LS 3х70мс-1", 18, 4404.03], [802, "АВВГнг(А)-LS 3х70мс+1х35мк-1", 18, 5212.77], [803, "АВВГ 3х10ок+1х6,0ок(N)-0,66", 18, 1182.65], [804, "АВВГ 3х4,0ок+1х2,5ок(N)-1", 18, 764.88], [805, "АВВГнг(А)-LS 3х95мс-1", 18, 5682.08], [806, "АВВГнг(А)-LS 3х95мс+1х50мк-1", 18, 6830.75], [807, "АВВГ 3х10мк+1х6,0ок(N)-0,66", 18, 1338.5], [808, "АВВГ 3х10ок+1х6,0ок(N)-1", 18, 1274.89], [809, "АВВГнг(А)-LS 3х120мс-1", 18, 6828.64], [810, "АВВГнг(А)-LS 3х120мс+1х70мк(N)-1", 18, 8294.8], [811, "АВВГ 3х16мк+1х10мк(N)-0,66", 18, 1899.37], [812, "АВВГ 3х35мк+1х16мк(N)-1", 18, 3153.22], [813, "АВВГнг(А)-LS 3х150мс-1", 18, 8489.84], [814, "АВВГнг(А)-LS 3х150мс+1х70мк-1", 18, 10009.66], [815, "АВВГ 3х25ок+1х16ок(N)-0,66", 18, 2180.62], [816, "АВВГ 3х25мк+1х16мк(N)-1", 18, 2593.6], [817, "АВВГнг(А)-LS 3х185мс-1", 18, 10285.13], [818, "АВВГнг(А)-LS 3х185мс+1х95мк-1", 18, 12351.02], [819, "АВВГ 3х25мк+1х16мк(N)-0,66", 18, 2537.8], [820, "АВВГ 3х50мк+1х25мк(N)-1", 18, 4400.85], [821, "АВВГнг(А)-LS 3х240мс-1", 18, 13045.6], [822, "АВВГнг(А)-LS 3х240мс+1х120мк-1", 18, 15368.19], [823, "АВВГ 3х35мк+1х16мк(N)-0,66", 18, 3094.58], [824, "АВВГ 3х16мк+1х10мк(N)-1", 18, 1951.35], [825, "АВВГнг(А)-LS 3х300мс-1", 18, 16139.86], [826, "АВВГнг(А)-LS 3х300мс+1х150мк-1", 18, 18958.05], [827, "АВВГ 3х50мк+1х25мк(N)-0,66", 18, 4080.69], [828, "АВВГ 3х50мс+1х25мк(N)-1", 18, 3826.84], [829, "АВВГнг(А)-LS 4х50мс-1", 18, 4469.72], [830, "АВБШв 3х2,5ок-1", 18, 1086.88], [831, "АВВГ 5х16мк-0,66", 18, 2273.71], [832, "АВВГ 3х70мс+1х35мк(N)-1", 18, 5098.82], [833, "АВВГнг(А)-LS 4х70мс-1", 18, 5670.94], [834, "АВБШв 3х4,0ок-1", 18, 1343.01], [835, "АВВГ 1х2,5ок-0,66", 18, 97.38], [836, "АВВГ 3х95мс+1х50мк(N)-1", 18, 6460.85], [837, "АВВГнг(А)-LS 4х95мс-1", 18, 8332.24], [838, "АВБШв 3х6,0ок-1", 18, 1484.67], [839, "АВВГ 1х4,0ок-0,66", 18, 128.45], [840, "АВВГ 3х120мс+1х70мк(N)-1", 18, 8003.29], [841, "АВВГнг(А)-LS 4х120мс-1", 18, 9794.59], [842, "АВБШв 3х10ок-1", 18, 1882.84], [843, "АВВГ 1х6,0ок-0,66", 18, 159.44], [844, "АВВГ 3х150мс+1х70мк(N)-1", 18, 9197.81], [845, "АВВГнг(А)-LS 4х150мс-1", 18, 11052.02], [846, "АВБШв 3х10мк-1", 18, 1966.57], [847, "АВВГ 1х10ок-0,66", 18, 262.53], [848, "АВВГ 3х185мс+1х95мк(N)-1", 18, 11647.13], [849, "АВВГнг(А)-LS 4х185мс-1", 18, 13519.08], [850, "АВБШв 3х16ок-1", 18, 2274.84], [851, "АВВГ 1х16ок-0,66", 18, 412.13], [852, "АВВГ 3х300мс+1х150мк(N)-1", 18, 16337.62], [853, "АВВГнг(А)-LS 4х240мс-1", 18, 16986.44], [854, "АВБШв 3х16мк-1", 18, 2420.0], [855, "АВВГ 1х16мк-0,66", 18, 432.06], [856, "АВВГ 3х240мс+1х120мк(N)-1", 18, 14495.98], [857, "АВВГнг(С) 3х25ок-1", 18, 1785.06], [858, "АВБШв 3х25мк-1", 18, 3230.2], [859, "АВВГ 1х25ок-0,66", 18, 560.73], [860, "АВВГ 4х10мк-1", 18, 1468.85], [861, "АВВГнг(С)-LS 3х25ок-1", 18, 1944.5], [862, "АВБШв 3х35мк-1", 18, 3753.6], [863, "АВВГ 1х25мк-0,66", 18, 565.97], [864, "АВВГ 4х16мк-1", 18, 1986.53], [865, "АВВГнг(А) 3х4,0ок+1х2,5ок(N)-1", 18, 865.61], [866, "АВБШв 3х50мк-1", 18, 4761.82], [867, "АВВГ 1х35мк-0,66", 18, 709.31], [868, "АВВГ 4х25мк-1", 18, 2766.47], [869, "АВВГнг(А) 3х6,0ок+1х4,0ок(N)-1", 18, 1084.02], [870, "АВБШв 3х50мс-1", 18, 4704.49], [871, "АВВГ 1х50мк-0,66", 18, 958.85], [872, "АВВГ 4х6,0ок-1", 18, 956.24], [873, "АВВГнг(А) 3х10ок+1х6,0ок(N)-1", 18, 1432.39], [874, "АВБШв 3х70мс-1", 18, 5869.37], [875, "АВВГ 1х120мк-1", 18, 2066.01], [876, "АВВГ 4х4,0ок-1", 18, 806.34], [877, "АВВГнг(А) 3х16мк+1х10мк(N)-1", 18, 2152.9], [878, "АВБШв 3х95мс-1", 18, 7942.94], [879, "АВВГ 1х150мк-1", 18, 2521.01], [880, "АВВГ 4х35мк-1", 18, 3434.77], [881, "АВВГнг(А) 3х4,0ок+1х2,5ок(N)-1", 18, 865.61], [882, "АВБШв 3х120мс-1", 18, 8868.56], [883, "АВВГ 1х185мк-1", 18, 3074.22], [884, "АВВГ 4х2,5ок-1", 18, 626.99], [885, "АВВГнг(А) 3х6,0ок+1х4,0ок(N)-1", 18, 1084.02], [886, "АВБШв 3х150мс-1", 18, 10709.68], [887, "АВВГ 1х240мк-1", 18, 3880.36], [888, "АВВГ 4х50мк-1", 18, 4622.01], [889, "АВВГнг(А) 3х10ок+1х6,0ок(N)-1", 18, 1432.39], [890, "АВБШв 3х185мс-1", 18, 12893.37], [891, "АВВГ 2х2,5ок-1", 18, 490.49], [892, "АВВГ 4х10ок-1", 18, 1295.71], [893, "АВВГнг(А) 3х16мк+1х10мк(N)-1", 18, 2152.9], [894, "АВБШв 3х240мс-1", 18, 15850.08], [895, "АВВГ 2х4,0ок-1", 18, 643.62], [896, "АВВГ 4х16ок-1", 18, 1757.38], [897, "АВВГнг(А)-LS 3х25мк+1х16мк(N)-1", 18, 2977.34], [898, "АВБШв 3х300мс-1", 18, 19429.89], [899, "АВВГ 2х6,0ок-1", 18, 744.6], [900, "АВВГ 4х25ок-1", 18, 2367.71], [901, "АВВГнг(А)-LS 3х35мк+1х16мк(N)-1", 18, 3570.72], [902, "АВБШв 3х4,0ок+1х2,5ок(N)-1", 18, 1306.64], [903, "АВВГ 2х25ок-1", 18, 1683.33], [904, "АВВГ 4х70мс-1", 18, 5501.3], [905, "АВВГнг(А) 4х50мс-1", 18, 4367.9], [906, "АВБШв 3х6,0ок+1х4,0ок(N)-1", 18, 1545.43], [907, "АВВГ 2х16ок-1", 18, 1276.06], [908, "АВВГ 4х95мс-1", 18, 7017.64], [909, "АВВГнг(А) 4х70мс-1", 18, 5538.17], [910, "АВБШв 3х10ок+1х6ок(N)-1", 18, 2036.66], [911, "АВВГ 2х10мк-1", 18, 988.31], [912, "АВВГ 4х120мс-1", 18, 8639.77], [913, "АВВГнг(А) 4х95мс-1", 18, 7232.58], [914, "АВБШв 3х10мк+1х6ок(N)-1", 18, 2200.94], [915, "АВВГ 2х25мк-1", 18, 1954.1], [916, "АВВГ 4х150мс-1", 18, 10473.75], [917, "АВВГнг(А) 5х70мс-1", 18, 7136.8], [918, "АВБШв 3х16ок+1х10ок(N)-1", 18, 2617.38], [919, "АВВГ 3х2,5ок-1", 18, 542.23], [920, "АВВГ 4х185мс-1", 18, 12735.68], [921, "АВВГнг(А) 5х95мс-1", 18, 8887.12], [922, "АВБШв 3х25мк+1х16мк(N)-1", 18, 3649.94], [923, "АВВГ 3х4,0ок-1", 18, 718.17], [924, "АВВГ 5х6,0ок-1", 18, 1099.31], [925, "АВВГнг(А) 5х120мс-1", 18, 10577.4], [926, "АВБШв 3х35мк+1х16мк(N)-1", 18, 4442.7], [927, "АВВГ 3х6,0ок-1", 18, 826.59], [928, "АВВГ 5х10ок-1", 18, 1501.13], [929, "АВВГнг(А) 5х185мс-1", 18, 16251.22], [930, "АВБШв 3х50мк+1х25мк(N)-1", 18, 5706.77], [931, "АВВГ 3х10ок-1", 18, 1036.69], [932, "АВВГ 5х25мк-1", 18, 3267.96], [933, "АВВГнг(А) 5х240мс-1", 18, 20613.77], [934, "АВБШв 3х50мс+1х25мк(N)-1", 18, 5446.64], [935, "АВВГ 3х16ок-1", 18, 1465.89], [936, "АВВГ 5х35мк-1", 18, 4117.72], [937, "АВВГнг(А) 5х300мс-1", 18, 25948.69], [938, "АВБШв 3х50мс+1х25ок(N)-1", 18, 5446.64], [939, "АВВГ 3х25ок-1", 18, 1887.21], [940, "АВВГ 5х95мс-1", 18, 8617.91], [941, "АВВГнг(А)-LS 5х150мс-1", 18, 13784.82], [942, "АВБШв 3х70мс+1х35мк(N)-1", 18, 7480.33], [943, "АВВГ 3х16мк-1", 18, 1683.37], [944, "АВВГ-П 2х4,0ок-1", 18, 324.8], [945, "АВВГнг(А)-LS 5х185мс-1", 18, 16702.27], [946, "АВБШв 3х95мс+1х50мк(N)-1", 18, 9240.79], [947, "АВВГ 3х10мк-1", 18, 1248.86], [948, "АВВГ-П 2х6,0ок-1", 18, 397.41], [949, "АВВГнг(А)-LS 5х240мс-1", 18, 21169.58], [950, "АВБШв 3х120мс+1х70мк(N)-1", 18, 10866.72], [951, "АВВГ 3х25мк-1", 18, 2290.17], [952, "АВВГ-П 2х10ок-1", 18, 530.04], [953, "АВВГнг(А) 3х95мс+1х50мк(N)-1", 18, 6594.34], [954, "АВБШв 3х150мс+1х70мк(N)-1", 18, 12770.3], [955, "АВВГ 3х95мс-1", 18, 5363.69], [956, "АВВГнг(С) 3х50мс-1", 18, 3383.47], [957, "АВВГнг(А) 3х120мс+1х70мк(N)-1", 18, 8049.44], [958, "АВБШв 3х185мс+1х95мк(N)-1", 18, 15186.33], [959, "АВВГ 3х120мс-1", 18, 6619.13], [960, "АВВГнг(С) 3х70мс-1", 18, 4248.73], [961, "АВВГнг(А) 3х150мс+1х70мк(N)-1", 18, 9704.93], [962, "АВБШв 3х240мс+1х120мк(N)-1", 18, 18812.34], [963, "АВВГ 3х185мс-1", 18, 9659.31], [964, "АВВГнг(С) 3х95мс-1", 18, 5486.71], [965, "АВВГнг(А) 3х185мс+1х95мк(N)-1", 18, 11971.5], [966, "АВБШв 3х300мс+1х150мк(N)-1", 18, 23160.22], [967, "ВВГ 3х4,0ок+1х2,5ок(N)-0,66", 19, 2497.07], [968, "ВВГ 4х2,5ок-0,66", 19, 1761.14], [969, "ВВГ 5х4,0ок-0,66", 19, 3297.75], [970, "ВВГ-П 2х2,5ок-0,66", 19, 823.1], [971, "ВВГ 3х6,0ок+1х4,0ок(N)-0,66", 19, 3525.16], [972, "ВВГ 4х4,0ок-0,66", 19, 2698.4], [973, "ВВГ 5х6,0ок-0,66", 19, 4634.64], [974, "ВВГ-П 2х4,0ок-0,66", 19, 1274.22], [975, "ВВГ 3х10ок+1х6,0ок(N)-0,66", 19, 5596.31], [976, "ВВГ 4х6,0ок-0,66", 19, 3773.31], [977, "ВВГ 5х10ок-0,66", 19, 7712.76], [978, "ВВГ-П 2х6,0ок-0,66", 19, 1805.28], [979, "ВВГ 3х10мк+1х6,0ок(N)-0,66", 19, 6131.2], [980, "ВВГ 4х10ок-0,66", 19, 6251.46], [981, "ВВГ 5х10мк-0,66", 19, 8426.06], [982, "ВВГ-П 2х10ок-0,66", 19, 2986.95], [983, "ВВГ 3х16мк+1х10мк(N)-0,66", 19, 9365.73], [984, "ВВГ 4х10мк-0,66", 19, 6830.01], [985, "ВВГ 5х2,50ок-0,66", 19, 2134.24], [986, "ВВГ-П 2х16мк-0,66", 19, 4863.03], [987, "ВВГ 3х25мк+1х16мк(N)-0,66", 19, 14038.25], [988, "ВВГ 4х16мк-0,66", 19, 10096.3], [989, "ВВГ 5х25мк-0,66", 19, 18839.25], [990, "ВВГ-П 3х1,5ок-0,66", 19, 802.78], [991, "ВВГ 3х35мк+1х16мк(N)-0,66", 19, 18458.82], [992, "ВВГ 4х25мк-0,66", 19, 15320.94], [993, "ВВГ 5х35мк-0,66", 19, 26220.85], [994, "ВВГ-П 3х2,5ок-0,66", 19, 1208.19], [995, "ВВГ 3х50мк+1х25мк(N)-0,66", 19, 25629.71], [996, "ВВГ 4х35мк-0,66", 19, 21141.26], [997, "ВВГ 5х50мк-0,66", 19, 36022.22], [998, "ВВГ-П 3х4,0ок-0,66", 19, 1891.89], [999, "ВВГнг(А)-FRLS 2х4,0ок -0,66", 19, 1774.96], [1000, "ВВГнг(А)-FRLS 4х4,0ок -0,66", 19, 3055.93], [1001, "ВВГнг(А)-FRLS 5х4,0ок -0,66", 19, 3726.25], [1002, "ВБШв 3х1,5ок-0,66", 19, 1416.68], [1003, "ВВГнг(А)-FRLS 2х6,0ок -0,66", 19, 2360.7], [1004, "ВВГнг(А)-FRLS 4х6,0ок -0,66", 19, 4154.97], [1005, "ВВГнг(А)-FRLS 5х6,0ок -0,66", 19, 5103.07], [1006, "ВБШв 3х2,5ок-0,66", 19, 1878.04], [1007, "ВВГнг(А)-FRLS 2х10ок -0,66", 19, 3719.87], [1008, "ВВГнг(А)-FRLS 4х10ок -0,66", 19, 6683.36], [1009, "ВВГнг(А)-FRLS 5х10ок -0,66", 19, 8221.92], [1010, "ВБШв 3х4,0ок-0,66", 19, 2655.06], [1011, "ВВГнг(А)-FRLS 2х10мк -0,66", 19, 4041.26], [1012, "ВВГнг(А)-FRLS 4х16мк -0,66", 19, 10603.07], [1013, "ВВГнг(А)-FRLS 5х16мк -0,66", 19, 13100.3], [1014, "ВБШв 3х6,0ок-0,66", 19, 3500.23], [1015, "ВВГнг(А)-FRLS 2х16мк -0,66", 19, 5795.91], [1016, "ВВГнг(А)-FRLS 4х25мк -0,66", 19, 15964.61], [1017, "ВВГнг(А)-FRLS 5х25мк -0,66", 19, 19686.62], [1018, "ВБШв 3х2,5ок+1х1,5ок(N)-0,66", 19, 2169.25], [1019, "ВВГнг(А)-FRLS 2х25мк -0,66", 19, 8635.73], [1020, "ВВГнг(А)-FRLS 4х35мк -0,66", 19, 21778.88], [1021, "ВВГнг(А)-FRLS 5х35мк -0,66", 19, 27077.95], [1022, "ВБШв 3х4,0ок+1х2,5ок(N)-0,66", 19, 3061.94], [1023, "ВВГнг(А)-FRLS 2х35мк -0,66", 19, 11674.81], [1024, "ВВГнг(А)-FRLS 4х50мк -0,66", 19, 29658.51], [1025, "ВВГнг(А)-FRLS 5х50мк -0,66", 19, 37198.64], [1026, "ВБШв 3х6,0ок+1х4,0ок(N)-0,66", 19, 4195.93], [1027, "ВВГнг(А)-FRLS 2х50мк -0,66", 19, 15711.3], [1028, "ВВГнг(А)-FRLS 4х10мк -0,66", 19, 7255.37], [1029, "ВВГнг(А)-FRLS 5х10мк -0,66", 19, 8979.74], [1030, "ВБШв 4х1,5ок-0,66", 19, 1676.08], [1031, "ВВГ 1х1,5(ок)-1", 19, 273.53], [1032, "ВВГ 2х6,0ок-1", 19, 2173.09], [1033, "ВВГ 3х10ок+1х6,0ок(N)-1", 19, 5746.73], [1034, "ВВГ 4х10мк-1", 19, 6867.68], [1035, "ВВГ 1х2,5ок -1", 19, 409.39], [1036, "ВВГ 2х4,0ок-1", 19, 1606.66], [1037, "ВВГ 3х6,0ок+1х4,0ок(N)-1", 19, 3663.7], [1038, "ВВГ 4х10ок-1", 19, 6286.39], [1039, "ВВГ 1х4ок -1", 19, 637.0], [1040, "ВВГ 3х1,5ок-1", 19, 911.31], [1041, "ВВГ 3х16мк+1х10мк(N)-1", 19, 9415.45], [1042, "ВВГ 4х6,0ок-1", 19, 3868.99], [1043, "ВВГ 1х6ок -1", 19, 899.89], [1044, "ВВГ 3х10ок-1", 19, 4778.89], [1045, "ВВГ 3х25мк+1х16мк(N)-1", 19, 14104.38], [1046, "ВВГ 4х4,0ок-1", 19, 2786.31], [1047, "ВВГ 1х10ок-1", 19, 1520.08], [1048, "ВВГ 3х10мк-1", 19, 5216.63], [1049, "ВВГ 3х50мк+1х25мк(N)-1", 19, 25935.96], [1050, "ВВГ 4х2,5ок-1", 19, 1811.99], [1051, "ВВГ 1х10мк -1", 19, 1646.76], [1052, "ВВГ 3х1,5ок-1", 19, 911.31], [1053, "ВВГ 3х50мс+1х25мк(N)-1", 19, 26182.29], [1054, "ВВГ 4х1,5ок-1", 19, 1239.31], [1055, "ВВГ 1х16мк -1", 19, 2449.37], [1056, "ВВГ 3х2,5ок-1", 19, 1426.02], [1057, "ВВГ 3х50мс+1х25мк(N)-1", 19, 26182.29], [1058, "ВВГ 5х35мк-1", 19, 26331.14], [1059, "ВВГ 1х25мк-1", 19, 3697.9], [1060, "ВВГ 3х6,0ок-1", 19, 3006.6], [1061, "ВВГ 3х95мс+1х50мк(N)-1", 19, 48322.59], [1062, "ВВГ 5х10ок-1", 19, 7753.08], [1063, "ВВГ 1х35мк-1", 19, 5116.82], [1064, "ВВГ 3х2,5ок-1", 19, 1426.02], [1065, "ВВГ 3х120мс+1х70мк(N)-1", 19, 63139.07], [1066, "ВВГ 5х1,5ок-1", 19, 1484.73], [1067, "ВВГ 1х50мк-1", 19, 7035.01], [1068, "ВВГ 3х4,0ок-1", 19, 2190.81], [1069, "ВВГ 3х150мс+1х70мк(N)-1", 19, 76070.02], [1070, "ВВГ 5х2,5ок-1", 19, 2193.01], [1071, "ВВГ 1х70мк-1", 19, 9949.55], [1072, "ВВГ 3х16мк-1", 19, 7706.65], [1073, "ВВГ 3х185мс+1х95мк(N)-1", 19, 94827.32], [1074, "ВВГ 5х6,0ок-1", 19, 4744.39], [1075, "ВВГ 1х95мк-1", 19, 13740.46], [1076, "ВВГ 3х35мк-1", 19, 16148.83], [1077, "ВВГ 3х240мс+1х120мк(N)-1", 19, 122571.01], [1078, "ВВГ 5х10мк-1", 19, 8469.73], [1079, "ВВГ 1х4ок -1", 19, 637.0], [1080, "ВВГ 3х25мк-1", 19, 11742.58], [1081, "ВВГ 3х300мс+1х150мк(N)-1", 19, 154967.95], [1082, "ВВГ 5х16мк-1", 19, 12530.49], [1083, "ВВГ 1х150мк-1", 19, 21572.44], [1084, "ВВГ 3х50мк-1", 19, 22112.92], [1085, "ВВГ 4х70(мс)-1", 19, 41980.48], [1086, "ВВГ 5х4,0ок-1", 19, 3399.51], [1087, "ВВГ 1х185мк-1", 19, 26599.04], [1088, "ВВГ 3х50(мс)-1", 19, 22504.21], [1089, "ВВГ 4х95(мс)-1", 19, 56612.02], [1090, "ВВГ 5х50мк-1", 19, 36211.22], [1091, "ВВГ 1х240мк-1", 19, 34447.92], [1092, "ВВГ 3х70(мс)-1", 19, 31202.14], [1093, "ВВГ 4х120(мс)-1", 19, 70514.49], [1094, "ВВГ 5х25мк-1", 19, 19041.38], [1095, "ВВГ 1х300мк-1", 19, 44314.8], [1096, "ВВГ 3х95(мс)-1", 19, 42104.18], [1097, "ВВГ 4х150(мс)-1", 19, 87601.01], [1098, "ВВГ 5х50(мс)-1", 19, 38028.35], [1099, "ВВГ 1х400мк-1", 19, 58698.69], [1100, "ВВГ 3х120(мс)-1", 19, 52458.11], [1101, "ВВГ 4х185(мс)-1", 19, 107461.88], [1102, "ВВГ 5х70(мс)-1", 19, 52742.0], [1103, "ВВГ 2х1,5ок-1", 19, 690.0], [1104, "ВВГ 3х150(мс)-1", 19, 66041.5], [1105, "ВВГ 4х240(мс)-1", 19, 139747.53], [1106, "ВВГ 5х95(мс)-1", 19, 69128.02], [1107, "ВВГ 2х2,5ок-1", 19, 1071.13], [1108, "ВВГ 3х185(мс)-1", 19, 81341.1], [1109, "ВВГ 4х300(мс)-1", 19, 177156.82], [1110, "ВВГ 5х120(мс)-1", 19, 89323.13], [1111, "ВВГ 2х50мк-1", 19, 15311.01], [1112, "ВВГ 3х300(мс)-1", 19, 133012.36], [1113, "ВВГ 4х10ок-1", 19, 6286.39], [1114, "ВВГ 5х150(мс)-1", 19, 111370.0], [1115, "ВВГ 2х35мк-1", 19, 11222.97], [1116, "ВВГ 3х240(мс)-1", 19, 105230.83], [1117, "ВВГ 4х10мк-1", 19, 6867.68], [1118, "ВВГ 5х185(мс)-1", 19, 137036.81], [1119, "ВВГ 2х25мк-1", 19, 8237.59], [1120, "ВВГ 3х4,0ок+1х2,5ок(N)-1", 19, 2553.06], [1121, "ВВГ 4х25мк-1", 19, 15379.33], [1122, "ВВГ 5х240(мс)-1", 19, 177313.79], [1123, "ВВГ 2х10мк-1", 19, 3677.9], [1124, "ВВГ 3х2,5ок+1х1,5ок(N)-1", 19, 1688.29], [1125, "ВВГ 4х16мк-1", 19, 10142.89], [1126, "ВВГ 5х300(мс)-1", 19, 221469.94], [1127, "ВВГ 2х10ок-1", 19, 3375.97], [1128, "ВВГ 3х35мк+1х16мк(N)-1", 19, 18514.91], [1129, "ВВГ 4х50мк-1", 19, 29120.61], [1130, "ВВГ-П 2х2,5ок-1", 19, 841.79], [1131, "ВВГнг(С) 1х95мк-1", 19, 13834.58], [1132, "ВВГнг(С) 3х2,5ок+1х1,5ок(N)-1", 19, 1779.12], [1133, "ВВГнг(С) 4х6,0ок-1", 19, 4002.57], [1134, "ВВГ-П 2х4,0ок-1", 19, 1306.51], [1135, "ВВГнг(С) 1х120мк-1", 19, 17375.77], [1136, "ВВГнг(С) 3х4,0ок+1х2,5ок(N)-1", 19, 2649.41], [1137, "ВВГнг(С) 4х10ок-1", 19, 6442.73], [1138, "ВВГ-П 2х6,0ок-1", 19, 1840.18], [1139, "ВВГнг(С) 1х150мк-1", 19, 21689.19], [1140, "ВВГнг(С) 3х6,0ок+1х4,0ок(N)-1", 19, 3753.98], [1141, "ВВГнг(С) 4х16мк-1", 19, 10340.03], [1142, "ВВГ-П 2х10ок-1", 19, 2995.64], [1143, "ВВГнг(С) 1х185мк-1", 19, 26733.92], [1144, "ВВГнг(С) 3х10ок+1х6,0ок(N)-1", 19, 5898.36], [1145, "ВВГнг(С) 4х25мк-1", 19, 15653.4], [1146, "ВВГ-П 2х10мк-1", 19, 3287.13], [1147, "ВВГнг(С) 1х240мк-1", 19, 34600.17], [1148, "ВВГнг(С) 3х16мк+1х10ок(N)-1", 19, 9436.9], [1149, "ВВГнг(С) 4х35мк-1", 19, 21508.92], [1150, "ВВГ-П 2х16мк-1", 19, 4880.57], [1151, "ВВГнг(С) 1х300мк-1", 19, 44487.83], [1152, "ВВГнг(С) 3х95мс+1х50мк(N)-1", 19, 48408.43], [1153, "ВВГнг(С) 4х240мс-1", 19, 140269.17], [1154, "ВВГ-П 3х1,5ок-1", 19, 828.56], [1155, "ВВГнг(С) 1х400мк-1", 19, 58893.44], [1156, "ВВГнг(С) 3х120мс+1х70мк(N)-1", 19, 63288.12], [1157, "ВВГнг(С) 4х300мс-1", 19, 177893.98], [1158, "ВВГ-П 3х2,5ок-1", 19, 1236.16], [1159, "ВВГнг(С) 3х50мс-1", 19, 22550.54], [1160, "ВВГнг(С) 3х150мс+1х70мк(N)-1", 19, 76265.44], [1161, "ВВГнг(С) 5х50мс-1", 19, 38168.07], [1162, "ВВГ-П 3х4,0ок-1", 19, 1885.4], [1163, "ВВГнг(С) 3х70мс-1", 19, 31272.42], [1164, "ВВГнг(С) 3х185мс+1х95мк(N)-1", 19, 95137.49], [1165, "ВВГнг(С) 5х70мс-1", 19, 52833.91], [1166, "ВВГ-П 3х6,0ок-1", 19, 2731.33], [1167, "ВВГнг(С) 3х95мс-1", 19, 42220.66], [1168, "ВВГнг(С) 3х240мс+1х120мк(N)-1", 19, 122853.41], [1169, "ВВГнг(С) 5х95мс-1", 19, 69431.06], [1170, "ВВГ-П 3х10ок-1", 19, 4444.59], [1171, "ВВГнг(С) 3х120мс-1", 19, 52620.11], [1172, "ВВГнг(С) 3х300мс+1х150мк(N)-1", 19, 155467.21], [1173, "ВВГнг(С) 5х120мс-1", 19, 89558.07], [1174, "ВВГ-П 3х10мк-1", 19, 4859.09], [1175, "ВВГнг(С) 3х150мс-1", 19, 66255.42], [1176, "ВВГнг(С) 4х50мс-1", 19, 29914.45], [1177, "ВВГнг(С) 5х150мс-1", 19, 111707.83], [1178, "ВВГ-П 3х16мк-1", 19, 7228.2], [1179, "ВВГнг(С) 3х185мс-1", 19, 81622.1], [1180, "ВВГнг(С) 4х70мс-1", 19, 40621.78], [1181, "ВВГнг(С) 5х185мс-1", 19, 137544.87], [1182, "ВВГнг(С) 1х25мк-1", 19, 3766.58], [1183, "ВВГнг(С) 3х240мс-1", 19, 105630.73], [1184, "ВВГнг(С) 4х95мс-1", 19, 54865.16], [1185, "ВВГнг(С) 5х240мс-1", 19, 178001.05], [1186, "ВВГнг(С) 1х35мк-1", 19, 5188.84], [1187, "ВВГнг(С) 3х300мс-1", 19, 133573.72], [1188, "ВВГнг(С) 4х120мс-1", 19, 70685.92], [1189, "ВВГнг(С) 5х300мс-1", 19, 222461.14], [1190, "ВВГнг(С) 1х50мк-1", 19, 7113.38], [1191, "ВВГнг(С) 3х50мс+1х25мк(N)-1", 19, 26327.85], [1192, "ВВГнг(С) 4х150мс-1", 19, 87895.46], [1193, "ВВГнг(С) 1х70мк-1", 19, 10033.2], [1194, "ВВГнг(С) 3х70мс+1х35мк(N)-1", 19, 36019.7], [1195, "ВВГнг(С) 4х185мс-1", 19, 107876.53], [1196, "ВБШв 2х1,5ок-1", 19, 1298.06], [1197, "ВБШв 2х240мк-1", 19, 77337.95], [1198, "ВБШв 3х120мс-1", 19, 55175.68], [1199, "ВБШвнг(С) 2х10ок-1", 19, 4299.57], [1200, "ВБШв 2х2,5ок-1", 19, 1568.94], [1201, "ВБШв 2х300мк-1", 19, 98558.22], [1202, "ВБШв 3х150мс-1", 19, 69136.49], [1203, "ВБШвнг(С) 2х10мк-1", 19, 4627.28], [1204, "ВБШв 2х4,0ок-1", 19, 2178.24], [1205, "ВБШв 3х1,5ок-1", 19, 1494.16], [1206, "ВБШв 3х185мс-1", 19, 85027.23], [1207, "ВБШвнг(С) 2х16мк-1", 19, 6447.6], [1208, "ВБШв 2х6,0ок-1", 19, 2784.94], [1209, "ВБШв 3х2,5ок-1", 19, 1956.33], [1210, "ВБШв 3х240мс-1", 19, 109478.47], [1211, "ВБШвнг(С) 2х25мк-1", 19, 9419.09], [1212, "ВБШв 2х10ок-1", 19, 4221.43], [1213, "ВБШв 3х4,0ок-1", 19, 2786.44], [1214, "ВБШв 3х300мс-1", 19, 138163.32], [1215, "ВБШвнг(С) 2х35мк-1", 19, 12403.03], [1216, "ВБШв 2х10мк-1", 19, 4540.55], [1217, "ВБШв 3х6,0ок-1", 19, 3634.01], [1218, "ВБШв 3х2,5ок+1х1,5ок(N)-1", 19, 2240.93], [1219, "ВБШвнг(С) 2х50мк-1", 19, 16637.88], [1220, "ВБШв 2х25мк-1", 19, 9284.29], [1221, "ВБШв 3х10ок-1", 19, 5619.53], [1222, "ВБШв 3х4,0ок+1х2,5ок(N)-1", 19, 3166.12], [1223, "ВБШвнг(С) 3х16мк-1", 19, 8767.52], [1224, "ВБШв 2х35мк-1", 19, 12258.67], [1225, "ВБШв 3х10мк-1", 19, 6116.1], [1226, "ВБШв 3х6,0ок+1х4,0ок(N)-1", 19, 4309.96], [1227, "ВБШвнг(С) 3х25мк-1", 19, 13017.95], [1228, "ВБШв 2х50мк-1", 19, 16468.08], [1229, "ВБШв 3х16мк-1", 19, 8659.46], [1230, "ВБШв 3х10ок+1х6ок(N)-1", 19, 6594.75], [1231, "ВБШвнг(С) 3х35мк-1", 19, 17460.35], [1232, "ВБШв 2х50мк-1", 19, 16535.18], [1233, "ВБШв 3х25мк-1", 19, 12858.07], [1234, "ВБШв 3х10мк+1х6ок(N)-1", 19, 7111.57], [1235, "ВБШвнг(С) 3х50мк-1", 19, 22221.78], [1236, "ВБШв 2х70мк-1", 19, 22965.55], [1237, "ВБШв 3х35мк-1", 19, 17288.26], [1238, "ВБШв 3х16мк+1х10ок(N)-1", 19, 10240.69], [1239, "ВБШвнг(С) 3х50мс-1", 19, 24455.33], [1240, "ВБШв 2х95мк-1", 19, 31896.53], [1241, "ВБШв 3х50мк-1", 19, 23402.09], [1242, "ВБШв 3х16мк+1х10ок(N)-1", 19, 10240.69], [1243, "ВБШвнг(С) 3х70мс-1", 19, 33454.8], [1244, "ВБШв 2х120мк-1", 19, 39470.53], [1245, "ВБШв 3х50мс-1", 19, 23976.53], [1246, "ВБШв 3х25мк+1х16мк(N)-1", 19, 15341.81], [1247, "ВБШвнг(С) 3х95мс-1", 19, 45474.83], [1248, "ВБШв 2х150мк-1", 19, 49152.82], [1249, "ВБШв 3х70мс-1", 19, 33051.23], [1250, "ВБШв 3х35мк+1х16мк(N)-1", 19, 19874.18], [1251, "ВБШвнг(С) 3х120мс-1", 19, 56066.49], [1252, "ВБШв 2х185мк-1", 19, 60002.02], [1253, "ВБШв 3х95мс-1", 19, 44880.25], [1254, "ВБШв 3х50мк+1х25мк(N)-1", 19, 27491.65], [1255, "ВБШвнг(С) 3х150мс-1", 19, 70119.27], [1256, "Cu/PVC/PVC FLEXIBLE 1х16-0,6/1", 19, 2665.7], [1257, "Cu/PVC/PVC FLEXIBLE 3х50+1х25-0,6/1", 19, 30733.51], [1258, "Cu/PVC-FR/PVC-FR FLEXIBLE 1х1,5-0,6/1", 19, 337.75], [1259, "Cu/PVC-FR/PVC-FR FLEXIBLE 2х4,0-0,6/1", 19, 1918.85], [1260, "Cu/PVC/PVC FLEXIBLE 1х50-0,6/1", 19, 8305.99], [1261, "Cu/PVC/PVC FLEXIBLE 3х70+1х35-0,6/1", 19, 42342.1], [1262, "Cu/PVC-FR/PVC-FR FLEXIBLE 1х2,5-0,6/1", 19, 502.98], [1263, "Cu/PVC-FR/PVC-FR FLEXIBLE 2х6,0-0,6/1", 19, 2836.31], [1264, "Cu/PVC/PVC FLEXIBLE 1х70-0,6/1", 19, 11262.7], [1265, "Cu/PVC/PVC FLEXIBLE 3х150+1х70-0,6/1", 19, 86602.58], [1266, "Cu/PVC-FR/PVC-FR FLEXIBLE 1х4,0-0,6/1", 19, 768.39], [1267, "Cu/PVC-FR/PVC-FR FLEXIBLE 2х10-0,6/1", 19, 4432.22], [1268, "Cu/PVC/PVC FLEXIBLE 1х120-0,6/1", 19, 18959.12], [1269, "Cu/PVC/PVC FLEXIBLE 4х25-0,6/1", 19, 16967.63], [1270, "Cu/PVC-FR/PVC-FR FLEXIBLE 1х6,0-0,6/1", 19, 1136.69], [1271, "Cu/PVC-FR/PVC-FR FLEXIBLE 2х16-0,6/1", 19, 6171.66], [1272, "Cu/PVC/PVC FLEXIBLE 1х150-0,6/1", 19, 23650.81], [1273, "Cu/PVC/PVC FLEXIBLE 5х4,0-0,6/1kV", 19, 3848.17], [1274, "Cu/PVC-FR/PVC-FR FLEXIBLE 1х10-0,6/1", 19, 1944.95], [1275, "Cu/PVC-FR/PVC-FR FLEXIBLE 2х25-0,6/1", 19, 9465.01], [1276, "Cu/PVC/PVC FLEXIBLE 1х240-0,6/1", 19, 37423.97], [1277, "Cu/PVC/PVC FLEXIBLE 5х6,0-0,6/1kV", 19, 5891.56], [1278, "Cu/PVC-FR/PVC-FR FLEXIBLE 1х10-0,6/1", 19, 1944.95], [1279, "Cu/PVC-FR/PVC-FR FLEXIBLE 2х35-0,6/1", 19, 13437.44], [1280, "Cu/PVC/PVC FLEXIBLE 3х4,0-0,6/1", 19, 2466.79], [1281, "Cu/PVC/PVC FLEXIBLE 5х10-0,6/1kV", 19, 9531.98], [1282, "Cu/PVC-FR/PVC-FR FLEXIBLE 1х16-0,6/1", 19, 2732.24], [1283, "Cu/PVC-FR/PVC-FR FLEXIBLE 2х50-0,6/1", 19, 18923.39], [1284, "АСБ 3х50-10", 20, 14806.91], [1285, "АСБГ 3х150-6", 20, 21591.27], [1286, "СБ 3х70-6", 20, 49296.61], [1287, "СБГ 3х120-6", 20, 78462.93], [1288, "АСБ 3х70-10", 20, 16161.06], [1289, "АСБГ 3х185-6", 20, 24631.39], [1290, "СБ 3х95-6", 20, 64269.88], [1291, "СБГ 3х150-6", 20, 96053.72], [1292, "АСБ 3х95-10", 20, 19266.08], [1293, "АСБГ 3х240-6", 20, 29291.07], [1294, "СБ 3х120-6", 20, 79331.04], [1295, "СБГ 3х185-6", 20, 116536.74], [1296, "АСБ 3х120-10", 20, 21685.48], [1297, "АСШв 3х70-6", 20, 12553.25], [1298, "СБ 3х150-6", 20, 96978.5], [1299, "СБГ 3х240-6", 20, 148463.58], [1300, "АСБ 3х150-10", 20, 23714.92], [1301, "АСШв 3х95-6", 20, 14908.41], [1302, "СБ 3х185-6", 20, 117518.92], [1303, "СШв 3х50-6", 20, 35606.1], [1304, "АСБ 3х185-10", 20, 27376.17], [1305, "АСШв 3х120-6", 20, 17336.71], [1306, "СБ 3х240-6", 20, 148780.99], [1307, "СШв 3х70-6", 20, 47142.88], [1308, "АСБ 3х240-10", 20, 32545.64], [1309, "АСШв 3х150-6", 20, 19598.58], [1310, "СБГ 3х50-6", 20, 36762.22], [1311, "СШв 3х95-6", 20, 62284.81], [1312, "АСБГ 3х70-6", 20, 13915.61], [1313, "АСШв 3х185-6", 20, 22904.71], [1314, "СБГ 3х70-6", 20, 48541.16], [1315, "СШв 3х120-6", 20, 77263.88], [1316, "АСБГ 3х95-6", 20, 16382.36], [1317, "АСШв 3х240-6", 20, 26815.31], [1318, "СБГ 3х95-6", 20, 63456.98], [1319, "СШв 3х150-6", 20, 94935.65], [1320, "АСБГ 3х120-6", 20, 18917.22], [1321, "СШв 3х185-6", 20, 115426.78], [1322, "АСБ 3х50-10", 20, 14806.91], [1323, "АСБГ 3х150-10", 20, 22711.42], [1324, "СБ 3х70-10", 20, 51833.44], [1325, "СБГ 3х185-10", 20, 117382.17], [1326, "АСБ 3х70-10", 20, 16161.06], [1327, "АСБГ 3х185-10", 20, 27725.0], [1328, "СБ 3х95-10", 20, 69716.14], [1329, "СБГ 3х240-10", 20, 151845.73], [1330, "АСБ 3х95-10", 20, 19266.08], [1331, "АСБГ 3х240-10", 20, 31458.72], [1332, "СБ 3х120-10", 20, 79678.36], [1333, "СШв 3х50-10", 20, 37670.72], [1334, "АСБ 3х120-10", 20, 21685.48], [1335, "АСШв 3х50-10", 20, 10758.32], [1336, "СБ 3х150-10", 20, 100054.1], [1337, "СШв 3х70-10", 20, 49686.25], [1338, "АСБ 3х150-10", 20, 23714.92], [1339, "АСШв 3х70-10", 20, 14858.99], [1340, "СБ 3х185-10", 20, 120684.54], [1341, "СШв 3х95-10", 20, 64929.19], [1342, "АСБ 3х185-10", 20, 27376.17], [1343, "АСШв 3х95-10", 20, 17575.78], [1344, "СБ 3х240-10", 20, 152982.61], [1345, "СШв 3х120-10", 20, 79918.08], [1346, "АСБ 3х240-10", 20, 32545.64], [1347, "АСШв 3х120-10", 20, 20013.89], [1348, "СБГ 3х50-10", 20, 38937.71], [1349, "СШв 3х150-10", 20, 97771.42], [1350, "АСБГ 3х50-10", 20, 13090.55], [1351, "АСШв 3х150-10", 20, 22854.4], [1352, "СБГ 3х70-10", 20, 51003.88], [1353, "СШв 3х185-10", 20, 118357.16], [1354, "АСБГ 3х70-10", 20, 15308.7], [1355, "АСШв 3х185-10", 20, 25886.27], [1356, "СБГ 3х95-10", 20, 65685.45], [1357, "АСБГ 3х95-10", 20, 19205.92], [1358, "АСШв 3х240-10", 20, 30174.85], [1359, "СБГ 3х120-10", 20, 81191.28], [1360, "АСБГ 3х120-10", 20, 20241.51], [1361, "СБ 3х50-10", 20, 38230.17], [1362, "СБГ 3х150-10", 20, 96472.09], [1363, "АСБл 3х50-10", 20, 13875.73], [1364, "АСБл 3х150-10", 20, 24557.11], [1365, "АСБ2л 3х50-10", 20, 13889.16], [1366, "АСБ2л 3х150-10", 20, 23767.61], [1367, "АСБл 3х70-10", 20, 16600.15], [1368, "АСБл 3х185-10", 20, 27414.01], [1369, "АСБ2л 3х70-10", 20, 16199.05], [1370, "АСБ2л 3х185-10", 20, 27346.94], [1371, "АСБл 3х95-10", 20, 19294.48], [1372, "АСБл 3х240-10", 20, 32553.86], [1373, "АСБ2л 3х95-10", 20, 18978.1], [1374, "АСБ2л 3х240-10", 20, 33586.4], [1375, "АСБл 3х120-10", 20, 21231.62], [1376, "АСБ2л 3х120-10", 20, 21249.84], [1377, "АСБ2лГ 3х185-10", 20, 27238.62], [1378, "АСБ 3х70-6", 20, 14671.06], [1379, "АСБГ 3х70-6", 20, 13915.61], [1380, "АСБ 3х70-10", 20, 16161.06], [1381, "АСБГ 3х70-10", 20, 15308.7], [1382, "АСБ 3х95-6", 20, 17195.26], [1383, "АСБГ 3х95-6", 20, 16382.36], [1384, "АСБ 3х95-10", 20, 19266.08], [1385, "АСБГ 3х95-10", 20, 19205.92], [1386, "АСБ 3х120-6", 20, 19785.33], [1387, "АСБГ 3х120-6", 20, 18917.22], [1388, "АСБ 3х120-10", 20, 21685.48], [1389, "АСБГ 3х120-10", 20, 20241.51], [1390, "АСБ 3х150-6", 20, 22516.05], [1391, "АСБГ 3х150-6", 20, 21591.27], [1392, "АСБ 3х150-10", 20, 23714.92], [1393, "АСБГ 3х150-10", 20, 22711.42], [1394, "АСБ 3х185-6", 20, 25613.57], [1395, "АСБГ 3х185-6", 20, 24631.39], [1396, "АСБ 3х185-10", 20, 27376.17], [1397, "АСБГ 3х185-10", 20, 27725.0], [1398, "АСБ 3х240-6", 20, 30355.93], [1399, "АСБГ 3х240-6", 20, 29291.07], [1400, "АСБ 3х240-10", 20, 32545.64], [1401, "АСБГ 3х240-10", 20, 31458.72], [1402, "КВВГ 4х1,0-0,6/1", 20, 843.1], [1403, "КВВГнг(А)-LS 4х1,0-0,6/1", 20, 946.49], [1404, "КВВГЭ 14х1,0-0,6/1 (а.л.)", 20, 3074.3], [1405, "АКВБШв 4х2,5 - 0,66/1", 20, 1014.12], [1406, "КВВГ 5х1,0-0,6/1", 20, 1015.16], [1407, "КВВГнг(А)-LS 5х1,0-0,6/1", 20, 1132.22], [1408, "КВВГЭ 14х1,0-0,6/1 (м.л.)", 20, 3162.78], [1409, "АКВБШв 5х2,5 - 0,66/1", 20, 1120.6], [1410, "КВВГ 7х1,0-0,6/1", 20, 1359.67], [1411, "КВВГнг(А)-LS 7х1,0-0,6/1", 20, 1496.7], [1412, "КВВГЭ 19х1,0-0,6/1 (а.л.)", 20, 3962.23], [1413, "АКВБШв 7х2,5 - 0,66/1", 20, 1288.31], [1414, "КВВГ 10х1,0-0,6/1", 20, 1927.16], [1415, "КВВГнг(А)-LS 10х1,0-0,6/1", 20, 2108.43], [1416, "КВВГЭ 4х1,5-0,6/1 (а.л.)", 20, 1453.72], [1417, "АКВБШв 10х2,5 - 0,66/1", 20, 1614.38], [1418, "КВВГЭнг(С) 4х4,0-0,6/1 (а.л.)", 20, 3163.62], [1419, "КВВГнг(А)-LS 14х1,0-0,6/1", 20, 2822.57], [1420, "КВВГЭ 4х1,5-0,6/1 (м.л.)", 20, 1510.37], [1421, "АКВБШв 14х2,5 - 0,66/1", 20, 1906.46], [1422, "КВВГ 14х1,0-0,6/1", 20, 2605.9], [1423, "КВВГнг(А)-LS 19х1,0-0,6/1", 20, 3717.47], [1424, "КВВГЭ 19х1,5-0,6/1 (а.л.)", 20, 5325.8], [1425, "АКВБШв 19х2,5 - 0,66/1", 20, 2337.55], [1426, "КВВГ 19х1,0-0,6/1", 20, 3457.12], [1427, "КВВГнг(А)-LS 27х1,0-0,6/1", 20, 5173.05], [1428, "КВВГЭ 19х1,5-0,6/1 (м.л.)", 20, 5432.67], [1429, "АКВБШв 27х2,5 - 0,66/1", 20, 2919.77], [1430, "КВВГ 27х1,0-0,6/1", 20, 4735.83], [1431, "КВВГнг(А)-LS 37х1,0-0,6/1", 20, 6916.82], [1432, "КВВГЭ 37х1,5-0,6/1 (а.л.)", 20, 9775.02], [1433, "АКВБШв 37х2,5 - 0,66/1", 20, 3711.38], [1434, "КВВГ 37х1,0-0,6/1", 20, 6418.56], [1435, "КВВГнг(А)-LS 4х1,5-0,6/1", 20, 1239.01], [1436, "КВВГЭ 37х1,5-0,6/1 (м.л.)", 20, 9920.64], [1437, "КВБШв 4х1,0-0,66/1", 20, 1344.41], [1438, "КВВГЭнг(С)-LS 4х4,0-0,6/1 (а.л.)", 20, 3219.61], [1439, "КВВГнг(А)-LS 5х1,5-0,6/1", 20, 1499.79], [1440, "КВВГЭ 5х2,5-0,6/1 (а.л.)", 20, 2380.15], [1441, "КВБШв 5х1,0-0,66/1", 20, 1540.25], [1442, "КВВГ 4х1,5-0,6/1", 20, 1127.12], [1443, "КВВГнг(С)-LS 7х1,5-0,6/1", 20, 2006.95], [1444, "КВВГЭ 5х2,5-0,6/1 (м.л.)", 20, 2449.21], [1445, "КВБШв 7х1,0-0,66/1", 20, 1921.24], [1446, "КВВГ 5х1,5-0,6/1", 20, 1372.87], [1447, "КВВГнг(С)-LS 10х1,5-0,6/1", 20, 2831.63], [1448, "КВВГЭ 10х2,5-0,6/1 (а.л.)", 20, 4422.78], [1449, "КВБШв 10х1,0-0,66/1", 20, 2580.24], [1450, "КВВГ 7х1,5-0,6/1", 20, 1857.63], [1451, "КВВГнг(А)-LS 14х1,5-0,6/1", 20, 3822.56], [1452, "КВВГЭ 10х2,5-0,6/1 (м.л.)", 20, 4520.2], [1453, "КВБШв 14х1,0-0,66/1", 20, 3243.27], [1454, "КВВГ 10х1,5-0,6/1", 20, 2633.58], [1455, "КВВГнг(А)-LS 19х1,5-0,6/1", 20, 5070.19], [1456, "КВВГЭ 19х2,5-0,6/1 (а.л.)", 20, 7899.74], [1457, "КВБШв 19х1,0-0,66/1", 20, 4175.81], [1458, "КВВГ 14х1,5-0,6/1", 20, 3585.2], [1459, "КВВГнг(А)-LS 27х1,5-0,6/1", 20, 7096.86], [1460, "КВВГЭ 19х2,5-0,6/1 (м.л.)", 20, 8019.02], [1461, "КВБШв 27х1,0-0,66/1", 20, 5657.9], [1462, "КВВГ 19х1,5-0,6/1", 20, 4781.48], [1463, "КВВГнг(А)-LS 37х1,5-0,6/1", 20, 9532.54], [1464, "КВВГЭ 27х2,5-0,6/1 (а.л.)", 20, 11017.27], [1465, "КВБШв 37х1,0-0,66/1", 20, 7424.86], [1466, "КВВГ 27х1,5-0,6/1", 20, 6720.3], [1467, "КВВГнг(А)-LS 10х2,5-0,6/1", 20, 4235.6], [1468, "КВВГЭ 27х2,5-0,6/1 (м.л.)", 20, 11161.65], [1469, "КВБШв 4х1,5-0,66/1", 20, 1646.28], [1470, "КВВГ 37х1,5-0,6/1", 20, 9062.58], [1471, "КВВГнг(А)-LS 14х2,5-0,6/1", 20, 5780.36], [1472, "КВВГЭ 37х2,5-0,6/1 (а.л.)", 20, 14838.79], [1473, "КВБШв 5х1,5-0,66/1", 20, 1928.45], [1474, "КВВГ 4х2,5-0,6/1", 20, 1687.31], [1475, "КВВГнг(А)-LS 19х2,5-0,6/1", 20, 7725.99], [1476, "КВВГЭ 37х2,5-0,6/1 (м.л.)", 20, 15001.78], [1477, "КВБШв 7х1,5-0,66/1", 20, 2444.28], [1478, "КВВГ 5х2,5-0,6/1", 20, 2070.43], [1479, "КВВГнг(А)-LS 27х2,5-0,6/1", 20, 10820.1], [1480, "КВВГЭнг(С)-LS 5х1,0-0,6/1 (а.л.)", 20, 1489.26], [1481, "КВБШв 10х1,5-0,66/1", 20, 3267.21], [1482, "КВВГ 7х2,5-0,6/1", 20, 2822.27], [1483, "КВВГнг(А)-LS 37х2,5-0,6/1", 20, 14693.27], [1484, "КВВГЭнг(А)-LS 7х1,0-0,6/1 (а.л.)", 20, 1882.37], [1485, "КВБШв 14х1,5-0,66/1", 20, 4291.52], [1486, "КВВГ 10х2,5-0,6/1", 20, 4011.16], [1487, "КВВГЭ 4х1,0-0,6/1 (а.л.)", 20, 1154.86], [1488, "КВВГЭнг(С)-LS 10х1,0-0,6/1 (а.л.)", 20, 2572.1], [1489, "КВБШв 19х1,5-0,66/1", 20, 5546.53], [1490, "КВВГ 14х2,5-0,6/1", 20, 5510.17], [1491, "КВВГЭ 4х1,0-0,6/1 (м.л.)", 20, 1207.74], [1492, "КВВГЭнг(А)-LS 14х1,0-0,6/1 (а.л.)", 20, 3316.2], [1493, "КВБШв 27х1,5-0,66/1", 20, 7602.59], [1494, "КВВГ 19х2,5-0,6/1", 20, 7396.28], [1495, "КВВГЭ 5х1,0-0,6/1 (а.л.)", 20, 1348.28], [1496, "КВВГЭнг(С)-LS 19х1,0-0,6/1 (а.л.)", 20, 4250.64], [1497, "КВБШв 37х1,5-0,66/1", 20, 10042.33], [1498, "КВВГ 27х2,5-0,6/1", 20, 10388.65], [1499, "КВВГЭ 5х1,0-0,6/1 (м.л.)", 20, 1406.34], [1500, "КВВГЭнг(С)-LS 27х1,0-0,6/1 (а.л.)", 20, 5787.48], [1501, "КВБШв 4х2,5 - 0,66/1", 20, 2239.73], [1502, "КВВГ 37х2,5-0,6/1", 20, 14153.1], [1503, "КВВГЭ 7х1,0-0,6/1 (а.л.)", 20, 1721.23], [1504, "КВВГЭнг(С)-LS 37х1,0-0,6/1 (а.л.)", 20, 7620.43], [1505, "КВБШв 5х2,5 - 0,66/1", 20, 2659.31], [1506, "КВВГнг(С) 4х1,0-0,6/1", 20, 915.34], [1507, "КВВГЭ 7х1,0-0,6/1 (м.л.)", 20, 1784.59], [1508, "КВВГЭнг(С)-LS 19х2,5-0,6/1 (а.л.)", 20, 8255.99], [1509, "КВБШв 7х2,5 - 0,66/1", 20, 3448.76], [1510, "КВВГнг(С) 5х1,0-0,6/1", 20, 1096.98], [1511, "КВВГЭ 10х1,0-0,6/1 (а.л.)", 20, 2365.93], [1512, "КВВГЭнг(С)-LS 27х2,5-0,6/1 (а.л.)", 20, 11476.34], [1513, "КВБШв 10х2,5-0,66/1", 20, 4728.02], [1514, "КВВГнг(С) 7х1,0-0,6/1", 20, 1455.41], [1515, "КВВГЭ 10х1,0-0,6/1 (м.л.)", 20, 2447.07], [1516, "КВВГЭнг(С)-LS 37х2,5-0,6/1 (а.л.)", 20, 15407.38], [1517, "КВБШв 14х2,5 - 0,66/1", 20, 6300.04], [1518, "U/UTP cat 5е PVC 2х2х0,52", 20, 179.6], [1519, "U/UTP cat 5e PVC 4х2х0,52", 20, 333.72], [1520, "F/UTP cat 5e PE 2х2х0,52", 20, 224.25], [1521, "U/UTP cat 6 PVC 4х2х0,56", 20, 377.47], [1522, "U/UTP cat 5е PЕ 2х2х0,52", 20, 188.31], [1523, "U/UTP cat 5e PE 4х2х0,52", 20, 337.63], [1524, "F/UTP cat 5e PVC 4х2х0,52", 20, 381.04], [1525, "F/UTP cat 6 PVC 4х2х0,56", 20, 463.85], [1526, "F/UTP cat 6 ZHнг-HF 4х2х0,56", 20, 443.91], [1527, "U/UTP cat 6 ZHнг-HF 4х2х0,56", 20, 399.68], [1528, "F/UTP cat 5e PE 4х2х0,52", 20, 381.8], [1529, "F/UTP cat 6 PVC 4х2х0,56", 20, 463.85], [1530, "КПвВГнг(С)-LS 4х2,5-0,66/1", 20, 1795.36], [1531, "КПвВГнг(С) 7х2,5-0,66/1", 20, 2971.04], [1532, "КПвВГнг(С) 14х2,5-0,66/1", 20, 5702.05], [1533, "КПвВГнг(С) 19х2,5-0,66/1", 20, 7632.75], [1534, "КПвВГнг(С) 4х2,5-0,66/1", 20, 1768.81], [1535, "КПвВГнг(С)-LS 7х2,5-0,66/1", 20, 2971.04], [1536, "КПвВГнг(С)-LS 14х2,5-0,66/1", 20, 5746.41], [1537, "КПвВГнг(С)-LS 19х2,5-0,66/1", 20, 7682.37], [1538, "КПвВГнг(С)-LS 5х2,5-0,66/1", 20, 2198.29], [1539, "КПвВГнг(С) 10х2,5-0,66/1", 20, 4169.04], [1540, "КПвВГнг(С) 19х2,5-0,66/1", 20, 7632.75], [1541, "КПвВГнг(С)-LS 27х2,5-0,66/1", 20, 10759.95], [1542, "КПвВГнг(С) 5х2,5-0,66/1", 20, 2169.13], [1543, "КПвВГнг(С)-LS 10х2,5-0,66/1", 20, 4209.76], [1544, "КПвВГнг(С)-LS 19х2,5-0,66/1", 20, 7682.37], [1545, "КПвВГнг(С) 27х2,5-0,66/1", 20, 10700.09], [1546, "МКШ 3х1,0", 20, 839.66], [1547, "МКЭШ 7х1,0", 20, 2368.33], [1548, "МКЭШВнг(С)-LS 1х(2х1,0)э", 20, 1209.9], [1549, "МКЭШВнг 10х(2х1,0)э", 20, 11264.2], [1550, "МКШ 5х1,0", 20, 1347.3], [1551, "МКЭШ 12х1,0", 20, 3841.05], [1552, "МКЭШВнг(С)-LS 2х(2х1,0)э", 20, 2683.24], [1553, "МКЭШВнг 16х(2х1,0)э", 20, 16492.3], [1554, "МКШ 7х1,0", 20, 1846.11], [1555, "МКЭШв 2х2х0,75", 20, 2054.94], [1556, "МКЭШВнг 1х(2х0,75)э", 20, 1140.68], [1557, "МКЭШВнг 18х(2х1,0)э", 20, 18399.77], [1558, "МКШ 12х1,0", 20, 3214.3], [1559, "МКЭШв 2х2х1,0", 20, 2612.01], [1560, "МКЭШВнг 5х(2х0,75)э", 20, 5343.75], [1561, "МКЭШВнг 2х(3х1,0)э", 20, 2780.94], [1562, "МКЭШ 5х0,35", 20, 987.91], [1563, "МКЭШв 4х2х1,0", 20, 3982.06], [1564, "МКЭШВнг 7х(2х0,75)э", 20, 7362.84], [1565, "МКЭШВнг(С) 1х(2х1,5)э", 20, 1534.4], [1566, "МКЭШ 4х0,50", 20, 1008.43], [1567, "МКЭШв 5х2х1,0", 20, 5349.92], [1568, "МКЭШВнг 10х(2х0,75)э", 20, 10462.38], [1569, "МКЭШВнг 2х(2х1,5)э", 20, 2829.26], [1570, "МКЭШ 2х0,75", 20, 844.17], [1571, "МКЭШв 7х2х1,0", 20, 7971.98], [1572, "МКЭШВнг 14х(2х0,75)э", 20, 14378.85], [1573, "МКЭШВнг 3х(2х1,5)э", 20, 3988.62], [1574, "МКЭШ 3х0,75", 20, 1036.4], [1575, "МКЭШв 10х2х1,0", 20, 12003.25], [1576, "МКЭШВнг 1х(2х1,0)э", 20, 1260.39], [1577, "МКЭШВнг(С) 4х(2х1,5)э", 20, 6157.74], [1578, "МКЭШ 5х0,75", 20, 1485.25], [1579, "МКЭШВнг 14х2х1,0", 20, 15621.76], [1580, "МКЭШВнг 2х(2х1,0)э", 20, 2505.27], [1581, "МКЭШВнг 5х(2х1,5)э", 20, 7424.1], [1582, "МКЭШ 7х0,75", 20, 1907.54], [1583, "МКЭШв 16х2х1,0", 20, 17887.1], [1584, "МКЭШВнг(С) 3х(2х1,0)э", 20, 3204.48], [1585, "МКЭШВнг 10х(2х1,5)э", 20, 12957.43], [1586, "МКЭШ 10х0,75", 20, 2846.83], [1587, "МКЭШв 2х2х1,5", 20, 3351.24], [1588, "МКЭШВнг 4х(2х1,0)э", 20, 4888.83], [1589, "МКЭШВнг 1х(2х2,5)э", 20, 2056.74], [1590, "МКЭШ 14х0,75", 20, 3655.27], [1591, "МКЭШв 4х2х1,5", 20, 4985.66], [1592, "МКЭШВнг 5х(2х1,0)э", 20, 6035.45], [1593, "МКЭКШвнг 2х2х1,5", 20, 5019.94], [1594, "МКЭШ 18х0,75", 20, 4613.01], [1595, "МКЭШв 5х2х1,5", 20, 6628.73], [1596, "МКЭШВнг 6х(2х1,0)э", 20, 6159.54], [1597, "МКЭКШвнг 4х2х1,5", 20, 8711.36], [1598, "МКЭШ 3х1,0", 20, 1284.63], [1599, "МКЭШв 7х2х1,5", 20, 9134.42], [1600, "МКЭШВнг 7х(2х1,0)э", 20, 8339.6], [1601, "МКЭКШвнг 6х2х1,5", 20, 12378.55], [1602, "МКЭШ 5х1,0", 20, 1862.27], [1603, "МКЭШв 10х2х1,5", 20, 13021.29], [1604, "МКЭШВнг 14х(2х1,0)э", 20, 14294.44], [1605, "МКЭКШвнг 8х2х1,5", 20, 15940.9], [1606, "ПЭТ-155 d 0,250мм", 21, 16675.94], [1607, "ПЭТ-155 d 0,630мм", 21, 16589.63], [1608, "ПЭТ-155 d 1,080мм", 21, 16245.81], [1609, "ПЭТ-155 d 1,800мм", 21, 15972.83], [1610, "ПЭТ-155 d 0,280мм", 21, 16662.65], [1611, "ПЭТ-155 d 0,650мм", 21, 16615.89], [1612, "ПЭТ-155 d 1,120мм", 21, 16200.85], [1613, "ПЭТ-155 d 1,850мм", 21, 15977.24], [1614, "ПЭТ-155 d 0,300мм", 21, 16652.97], [1615, "ПЭТ-155 d 0,670мм", 21, 16585.62], [1616, "ПЭТ-155 d 1,180мм", 21, 16197.48], [1617, "ПЭТ-155 d 1,900мм", 21, 15970.18], [1618, "ПЭТ-155 d 0,315мм", 21, 16647.65], [1619, "ПЭТ-155 d 0,700мм", 21, 16431.88], [1620, "ПЭТ-155 d 1,200мм", 21, 16326.6], [1621, "ПЭТ-155 d 2,000мм", 21, 15967.88], [1622, "ПЭТ-155 d 0,335мм", 21, 16663.98], [1623, "ПЭТ-155 d 0,710мм", 21, 16394.79], [1624, "ПЭТ-155 d 1,250мм", 21, 16193.78], [1625, "ПЭТ-155 d 2,120мм", 21, 15965.4], [1626, "ПЭТ-155 d 0,355мм", 21, 16623.67], [1627, "ПЭТ-155 d 0,750мм", 21, 16390.88], [1628, "ПЭТ-155 d 1,320мм", 21, 16195.5], [1629, "ПЭТ-155 d 2,240мм", 21, 15963.38], [1630, "ПЭТ-155 d 0,400мм", 21, 16608.61], [1631, "ПЭТ-155 d 0,800мм", 21, 16387.26], [1632, "ПЭТ-155 d 1,400мм", 21, 16148.02], [1633, "ПЭТ-155 d 2,360мм", 21, 15961.44], [1634, "ПЭТ-155 d 0,450мм", 21, 16598.73], [1635, "ПЭТ-155 d 0,850мм", 21, 16383.67], [1636, "ПЭТ-155 d 1,450мм", 21, 16145.53], [1637, "ПЭТ-155 d 2,440мм", 21, 15960.21], [1638, "ПЭТ-155 d 0,500мм", 21, 16595.2], [1639, "ПЭТ-155 d 0,900мм", 21, 16381.0], [1640, "ПЭТ-155 d 1,500мм", 21, 16143.53], [1641, "ПЭТ-155 d 2,500мм", 21, 15959.16], [1642, "ПЭТ-155 d 0,550мм", 21, 16618.5], [1643, "ПЭТ-155 d 0,950мм", 21, 16377.12], [1644, "ПЭТ-155 d 1,560мм", 21, 16141.59], [1645, "ПЭТ-155 d 2,800мм", 21, 15940.84], [1646, "ПЭТ-155 d 0,560мм", 21, 16583.97], [1647, "ПЭТ-155 d 1,000мм", 21, 16251.91], [1648, "ПЭТ-155 d 1,600мм", 21, 15974.85], [1649, "ПЭТ-155 d 0,600мм", 21, 16581.6], [1650, "ПЭТ-155 d 1,060мм", 21, 16247.63], [1651, "ПЭТ-155 d 1,700мм", 21, 15971.81]];
-
-// I18N
-const I18N = {
-  ru: {
-    'topbar.schedule':'🕘 Пн–Сб: 9:00–18:00','topbar.delivery':'🚚 Доставка по Узбекистану',
-    'logo.sub':'Прайс-лист 23.01.2026','search.placeholder':'Поиск по марке, размеру...','search.btn':'Найти',
-    'cart.title':'Корзина',
-    'hero.title':'Кабельно-проводниковая <span>продукция</span>','hero.subtitle':'Полный каталог силовых, контрольных кабелей и проводов от ведущего производителя Узбекистана. Сертифицированная продукция со склада в Ташкенте.',
-    'hero.stat1':'Позиций','hero.stat2':'Категория','hero.stat3':'Лет на рынке',
-    'hero.badge1':'ГОСТ сертификат','hero.badge2':'Собственное производство','hero.badge3':'Оптовые цены',
-    'section.all':'Все товары','section.sub':'Прайс-лист обновлён 23 января 2026',
-    'sort.default':'Сортировка: рекомендуемое','sort.low':'Цена: по возрастанию','sort.high':'Цена: по убыванию','sort.name':'По наименованию',
-    'cart.items':'Позиций','cart.delivery':'Доставка','cart.deliveryNote':'По договорённости','cart.total':'Итого','cart.checkout':'Оформить заказ',
-    'form.title':'Контактные данные','form.name':'Ваше имя','form.phone':'+998 XX XXX-XX-XX','form.addr':'Адрес доставки','form.note':'Комментарий к заказу (необязательно)','form.submit':'Подтвердить заказ',
-    'footer.about':'Кабельно-проводниковая продукция от производителя. Поставки по Узбекистану и на экспорт.',
-    'footer.contacts':'Контакты','footer.addr':'г. Ташкент, ул. Промышленная','footer.schedule':'Режим работы','footer.workdays':'Пн–Сб: 9:00–18:00','footer.sunday':'Воскресенье: выходной',
-    'footer.payment':'Оплата и доставка','footer.cash':'💵 Наличный / безналичный расчёт','footer.dlv':'🚚 Доставка по Ташкенту и регионам',
-    'footer.rights':'Все права защищены.','footer.price':'Цены на FCA Ташкент',
-    'toast.added':'Добавлено в корзину ✓','toast.fill':'Заполните все обязательные поля!','toast.success':'Заказ принят! Мы свяжемся с вами в ближайшее время.','toast.empty':'Корзина пуста.',
-    'cart.emptyTitle':'Корзина пуста','cart.emptyHint':'Выберите товары из каталога',
-    'noresults.text':'Ничего не найдено','noresults.hint':'Попробуйте другой запрос или категорию',
-    'count.found':'Найдено','count.products':'товаров','perUnit':'за',
-    'cat.all':'Все категории','page.prev':'‹ Назад','page.next':'Далее ›'
-  },
-  uz: {
-    'topbar.schedule':'🕘 Du–Sha: 9:00–18:00','topbar.delivery':'🚚 Oʻzbekiston boʻylab yetkazib berish',
-    'logo.sub':'Narxnoma 23.01.2026','search.placeholder':'Marka, oʻlcham boʻyicha qidirish...','search.btn':'Qidirish',
-    'cart.title':'Savat',
-    'hero.title':'Kabel va sim <span>mahsulotlari</span>','hero.subtitle':'Oʻzbekistonning yetakchi ishlab chiqaruvchisidan quvvat va boshqaruv kabellari hamda simlarning toʻliq katalogi. Toshkentdagi omborda sertifikatlangan mahsulotlar.',
-    'hero.stat1':'Mahsulot','hero.stat2':'Kategoriya','hero.stat3':'Yildan beri',
-    'hero.badge1':'GOST sertifikat','hero.badge2':'Oʻz ishlab chiqarish','hero.badge3':'Ulgurji narxlar',
-    'section.all':'Barcha mahsulotlar','section.sub':'Narxnoma 23-yanvar 2026 yangilangan',
-    'sort.default':'Saralash: tavsiya etilgan','sort.low':'Narx: arzondan qimmatga','sort.high':'Narx: qimmatdan arzonga','sort.name':'Nomi boʻyicha',
-    'cart.items':'Mahsulot','cart.delivery':'Yetkazib berish','cart.deliveryNote':'Kelishiladi','cart.total':'Jami','cart.checkout':'Buyurtma berish',
-    'form.title':'Aloqa maʼlumotlari','form.name':'Ismingiz','form.phone':'+998 XX XXX-XX-XX','form.addr':'Yetkazib berish manzili','form.note':'Buyurtmaga izoh (ixtiyoriy)','form.submit':'Buyurtmani tasdiqlash',
-    'footer.about':'Ishlab chiqaruvchidan kabel va sim mahsulotlari. Oʻzbekiston va eksportga yetkazib berish.',
-    'footer.contacts':'Aloqa','footer.addr':'Toshkent sh., Sanoat koʻchasi','footer.schedule':'Ish vaqti','footer.workdays':'Du–Sha: 9:00–18:00','footer.sunday':'Yakshanba: dam olish',
-    'footer.payment':'Toʻlov va yetkazib berish','footer.cash':'💵 Naqd / pul oʻtkazma','footer.dlv':'🚚 Toshkent va viloyatlar boʻylab',
-    'footer.rights':'Barcha huquqlar himoyalangan.','footer.price':'Narxlar FCA Toshkent',
-    'toast.added':'Savatga qoʻshildi ✓','toast.fill':'Iltimos, barcha maydonlarni toʻldiring!','toast.success':'Buyurtmangiz qabul qilindi! Tez orada bogʻlanamiz.','toast.empty':'Savat boʻsh.',
-    'cart.emptyTitle':'Savat boʻsh','cart.emptyHint':'Katalogdan mahsulot tanlang',
-    'noresults.text':'Hech narsa topilmadi','noresults.hint':'Boshqa soʻrov yoki kategoriya bilan urinib koʻring',
-    'count.found':'Topildi','count.products':'mahsulot','perUnit':'/',
-    'cat.all':'Barchasi','page.prev':'‹ Orqaga','page.next':'Oldinga ›'
-  },
-  en: {
-    'topbar.schedule':'🕘 Mon–Sat: 9:00–18:00','topbar.delivery':'🚚 Delivery across Uzbekistan',
-    'logo.sub':'Price list 23.01.2026','search.placeholder':'Search by brand, size...','search.btn':'Search',
-    'cart.title':'Cart',
-    'hero.title':'Cable & wire <span>products</span>','hero.subtitle':'Complete catalog of power, control cables and wires from the leading manufacturer of Uzbekistan. Certified products from the warehouse in Tashkent.',
-    'hero.stat1':'Products','hero.stat2':'Categories','hero.stat3':'Years on market',
-    'hero.badge1':'GOST certified','hero.badge2':'Own production','hero.badge3':'Wholesale prices',
-    'section.all':'All products','section.sub':'Price list updated January 23, 2026',
-    'sort.default':'Sort: recommended','sort.low':'Price: low to high','sort.high':'Price: high to low','sort.name':'By name',
-    'cart.items':'Items','cart.delivery':'Delivery','cart.deliveryNote':'By agreement','cart.total':'Total','cart.checkout':'Place order',
-    'form.title':'Contact information','form.name':'Your name','form.phone':'+998 XX XXX-XX-XX','form.addr':'Delivery address','form.note':'Order comment (optional)','form.submit':'Confirm order',
-    'footer.about':'Cable and wire products from the manufacturer. Delivery within Uzbekistan and for export.',
-    'footer.contacts':'Contacts','footer.addr':'Tashkent, Industrial st.','footer.schedule':'Working hours','footer.workdays':'Mon–Sat: 9:00–18:00','footer.sunday':'Sunday: day off',
-    'footer.payment':'Payment & delivery','footer.cash':'💵 Cash / bank transfer','footer.dlv':'🚚 Delivery in Tashkent & regions',
-    'footer.rights':'All rights reserved.','footer.price':'Prices FCA Tashkent',
-    'toast.added':'Added to cart ✓','toast.fill':'Please fill in all required fields!','toast.success':'Order accepted! We will contact you shortly.','toast.empty':'Cart is empty.',
-    'cart.emptyTitle':'Your cart is empty','cart.emptyHint':'Pick products from the catalog',
-    'noresults.text':'Nothing found','noresults.hint':'Try a different query or category',
-    'count.found':'Found','count.products':'products','perUnit':'per',
-    'cat.all':'All categories','page.prev':'‹ Prev','page.next':'Next ›'
-  }
-};
-
-// CATEGORY NAMES per language
-const CAT_NAMES = {
-  ru: CATEGORIES_RU,
-  uz: CATEGORIES_RU.map(c => CATEGORIES_META[c].uz),
-  en: CATEGORIES_RU.map(c => CATEGORIES_META[c].en)
-};
-
-const USD_TO_UZS = 12800; // приближённый курс
-const PER_PAGE = 24;
-
-// STATE
-let lang = localStorage.getItem('lang') || 'ru';
-let currency = localStorage.getItem('curr') || 'USD';
-let cart = JSON.parse(localStorage.getItem('cart') || '{}');
-let activeCat = -1; // -1 = all
-let currentPage = 1;
-let searchTimer = null;
-
-// PRODUCTS - normalize
-const PRODUCTS = PRODUCTS_RAW.map(([id, name, catIdx, price]) => ({
-  id, name, catIdx, price,
-  unit: getUnit(name, CATEGORIES_RU[catIdx])
-}));
-
-function getUnit(name, cat){
-  if(cat.includes('кг') || cat.includes('обмоточные') || cat.includes('эмалированные')) return 'kg';
-  return 'm';
-}
-
-function fmtPrice(usd){
-  if(currency === 'UZS'){
-    const uzs = Math.round(usd * USD_TO_UZS);
-    return new Intl.NumberFormat('ru-RU').format(uzs) + ' UZS';
-  }
-  return '$' + usd.toLocaleString('en-US', {maximumFractionDigits: 2});
-}
-
-function t(key){ return I18N[lang][key] || key; }
-
-function applyI18N(){
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    el.innerHTML = t(key);
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
-  });
-  document.documentElement.lang = lang;
-}
-
-function setLang(l, btn){
-  lang = l;
-  localStorage.setItem('lang', l);
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
-  applyI18N();
-  renderCategoryStrip();
-  render();
-  renderCart();
-}
-
-function setCurrency(c, btn){
-  currency = c;
-  localStorage.setItem('curr', c);
-  document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('active', b.dataset.curr === c));
-  render();
-  renderCart();
-}
-
-function renderCategoryStrip(){
-  const strip = document.getElementById('catStrip');
-  const counts = {};
-  PRODUCTS.forEach(p => { counts[p.catIdx] = (counts[p.catIdx]||0)+1; });
-  let html = `<button class="cat-pill ${activeCat===-1?'active':''}" onclick="setCat(-1, this)">🏠 ${t('cat.all')} <span class="cat-pill-count">${PRODUCTS.length}</span></button>`;
-  CATEGORIES_RU.forEach((cat, idx) => {
-    const meta = CATEGORIES_META[cat];
-    const name = CAT_NAMES[lang][idx];
-    html += `<button class="cat-pill ${activeCat===idx?'active':''}" onclick="setCat(${idx}, this)">${meta.icon} ${name} <span class="cat-pill-count">${counts[idx]||0}</span></button>`;
-  });
-  strip.innerHTML = html;
-}
-
-function setCat(idx, btn){
-  activeCat = idx;
-  currentPage = 1;
-  document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  // Update section title
-  const title = document.getElementById('sectionTitle');
-  if(idx === -1) title.textContent = t('section.all');
-  else title.textContent = CAT_NAMES[lang][idx];
-  render();
-  window.scrollTo({top: document.querySelector('.main').offsetTop - 130, behavior:'smooth'});
-}
-
-function onSearch(){
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => { currentPage = 1; render(); }, 250);
-}
-
-function render(){
-  const q = document.getElementById('searchInput').value.toLowerCase().trim();
-  const sort = document.getElementById('sortSel').value;
-  let list = PRODUCTS.filter(p => {
-    if(activeCat !== -1 && p.catIdx !== activeCat) return false;
-    if(q){
-      const name = p.name.toLowerCase();
-      const cat = (CAT_NAMES.ru[p.catIdx]+' '+CAT_NAMES.uz[p.catIdx]+' '+CAT_NAMES.en[p.catIdx]).toLowerCase();
-      if(!name.includes(q) && !cat.includes(q)) return false;
-    }
-    return true;
-  });
-  if(sort === 'low') list.sort((a,b) => a.price - b.price);
-  else if(sort === 'high') list.sort((a,b) => b.price - a.price);
-  else if(sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
-
-  document.getElementById('resultCount').innerHTML = `${t('count.found')}: <strong>${list.length}</strong> ${t('count.products')}`;
-
-  // Pagination
-  const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
-  if(currentPage > totalPages) currentPage = 1;
-  const start = (currentPage - 1) * PER_PAGE;
-  const pageItems = list.slice(start, start + PER_PAGE);
-
-  const g = document.getElementById('grid');
-  if(!list.length){
-    g.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div><div class="no-results-text">${t('noresults.text')}</div><div class="no-results-hint">${t('noresults.hint')}</div></div>`;
-    document.getElementById('pagination').innerHTML = '';
-    return;
-  }
-  g.innerHTML = pageItems.map(p => {
-    const meta = CATEGORIES_META[CATEGORIES_RU[p.catIdx]];
-    const catName = CAT_NAMES[lang][p.catIdx];
-    return `<div class="card">
-      <div class="card-top" style="background:linear-gradient(135deg,${meta.color}22,${meta.color}11)">
-        <span class="card-unit">/${p.unit === 'kg' ? '1000кг' : '1000м'}</span>
-        <span class="card-top-icon">${meta.icon}</span>
-      </div>
-      <div class="card-body">
-        <div class="card-cat">${catName}</div>
-        <div class="card-name">${p.name}</div>
-        <div class="card-footer">
-          <div class="price-wrap">
-            <span class="price">${fmtPrice(p.price)}</span>
-            <span class="price-unit">${t('perUnit')} 1000 ${p.unit === 'kg' ? 'кг' : 'м'}</span>
-          </div>
-          <button class="add-btn" onclick="addCart(${p.id})">+ <span data-i18n="cart.title">${t('cart.title')}</span></button>
+        <div class="hero-3d">
+            <canvas id="hero-canvas"></canvas>
         </div>
-      </div>
-    </div>`;
-  }).join('');
-
-  renderPagination(totalPages);
-}
-
-function renderPagination(totalPages){
-  const wrap = document.getElementById('pagination');
-  if(totalPages <= 1){ wrap.innerHTML = ''; return; }
-  let html = `<button class="page-btn" ${currentPage===1?'disabled':''} onclick="goPage(${currentPage-1})">${t('page.prev')}</button>`;
-  // Smart pagination: show 1, ..., current-1, current, current+1, ..., last
-  const pages = new Set([1, totalPages, currentPage, currentPage-1, currentPage+1]);
-  if(currentPage <= 3){ pages.add(2); pages.add(3); }
-  if(currentPage >= totalPages-2){ pages.add(totalPages-1); pages.add(totalPages-2); }
-  const sorted = [...pages].filter(p => p >= 1 && p <= totalPages).sort((a,b)=>a-b);
-  let prev = 0;
-  sorted.forEach(p => {
-    if(p - prev > 1) html += `<span class="page-btn" style="border:none;background:none;cursor:default">…</span>`;
-    html += `<button class="page-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
-    prev = p;
-  });
-  html += `<button class="page-btn" ${currentPage===totalPages?'disabled':''} onclick="goPage(${currentPage+1})">${t('page.next')}</button>`;
-  wrap.innerHTML = html;
-}
-
-function goPage(p){
-  currentPage = p;
-  render();
-  window.scrollTo({top: document.querySelector('.main').offsetTop - 130, behavior:'smooth'});
-}
-
-function addCart(id){
-  cart[id] = (cart[id] || 0) + 1;
-  saveCart();
-  updCount();
-  toast(t('toast.added'));
-}
-
-function saveCart(){ localStorage.setItem('cart', JSON.stringify(cart)); }
-
-function updCount(){
-  document.getElementById('cartCount').textContent = Object.values(cart).reduce((a,b) => a+b, 0);
-}
-
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.innerHTML = msg;
-  t.classList.add('show');
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-function openCart(){
-  document.getElementById('cartOverlay').classList.add('open');
-  renderCart();
-}
-function closeCart(){ document.getElementById('cartOverlay').classList.remove('open'); }
-function closeOutside(e){ if(e.target.id === 'cartOverlay') closeCart(); }
-
-function renderCart(){
-  const ids = Object.keys(cart).filter(k => cart[k] > 0);
-  const body = document.getElementById('cartBody');
-  const sum = document.getElementById('cartSummary');
-  if(!ids.length){
-    body.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div style="font-weight:700;font-size:1rem;color:var(--dark);margin-bottom:4px">${t('cart.emptyTitle')}</div><div>${t('cart.emptyHint')}</div></div>`;
-    sum.style.display = 'none';
-    return;
-  }
-  let total = 0, count = 0;
-  body.innerHTML = ids.map(id => {
-    const p = PRODUCTS.find(x => x.id == id);
-    if(!p) return '';
-    const subPrice = p.price * cart[id];
-    total += subPrice;
-    count += cart[id];
-    const meta = CATEGORIES_META[CATEGORIES_RU[p.catIdx]];
-    const catName = CAT_NAMES[lang][p.catIdx];
-    return `<div class="cart-item">
-      <div class="ci-icon" style="background:${meta.color}22">${meta.icon}</div>
-      <div class="ci-info">
-        <div class="ci-cat">${catName}</div>
-        <div class="ci-name">${p.name}</div>
-        <div class="ci-price"><span>${fmtPrice(p.price)} / 1000${p.unit === 'kg' ? 'кг' : 'м'}</span></div>
-        <div class="qty-row">
-          <button class="qty-btn" onclick="chg(${id},-1)">−</button>
-          <span class="qty">${cart[id]}</span>
-          <button class="qty-btn" onclick="chg(${id},1)">+</button>
-          <span class="ci-sub">${fmtPrice(subPrice)}</span>
+        <div class="runline">
+            <div class="runline-item">
+                <div class="runline-dot"></div>
+                <span>Прямые поставки с завода</span>
+            </div>
+            <div class="runline-item">
+                <div class="runline-dot"></div>
+                <span>Ж/Д логистика через Хайратон</span>
+            </div>
+            <div class="runline-item">
+                <div class="runline-dot"></div>
+                <span>Паспорта качества на каждую партию</span>
+            </div>
         </div>
-      </div>
-      <button class="rm-btn" onclick="rm(${id})" title="Удалить">✕</button>
-    </div>`;
-  }).join('');
-  document.getElementById('sumItems').textContent = count;
-  document.getElementById('sumTotal').textContent = fmtPrice(total);
-  sum.style.display = 'block';
-  document.getElementById('orderForm').classList.remove('open');
-  document.getElementById('checkoutBtn').style.display = 'flex';
-}
+    </section>
 
-function chg(id, d){
-  cart[id] = Math.max(0, (cart[id] || 0) + d);
-  if(!cart[id]) delete cart[id];
-  saveCart();
-  updCount();
-  renderCart();
-}
-function rm(id){
-  delete cart[id];
-  saveCart();
-  updCount();
-  renderCart();
-}
-function showForm(){
-  document.getElementById('orderForm').classList.add('open');
-  document.getElementById('checkoutBtn').style.display = 'none';
-}
-function placeOrder(){
-  const name = document.getElementById('fName').value.trim();
-  const phone = document.getElementById('fPhone').value.trim();
-  const addr = document.getElementById('fAddr').value.trim();
-  if(!name || !phone || !addr){
-    toast(t('toast.fill'));
-    return;
-  }
-  cart = {};
-  saveCart();
-  updCount();
-  closeCart();
-  toast(t('toast.success'));
-  document.getElementById('fName').value = '';
-  document.getElementById('fPhone').value = '';
-  document.getElementById('fAddr').value = '';
-  document.getElementById('fNote').value = '';
-}
+    <!-- Product Section -->
+    <section class="product" id="product">
+        <div class="section-header fade-in">
+            <div class="section-label">Продукция</div>
+            <h2 class="section-title">Линейка графитированных электродов</h2>
+        </div>
+        <div class="product-grid">
+            <div class="product-card fade-in">
+                <div class="product-type">REGULAR POWER</div>
+                <h3 class="product-name">RP Электроды</h3>
+                <ul class="product-specs">
+                    <li>Ø 200–400 мм</li>
+                    <li>Длина 1800–2400 мм</li>
+                    <li>Для стандартных EAF печей</li>
+                    <li>Тип ниппеля: 3TPI</li>
+                </ul>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-type">HIGH POWER</div>
+                <h3 class="product-name">HP Электроды</h3>
+                <ul class="product-specs">
+                    <li>Ø 300–500 мм</li>
+                    <li>Длина 2000–2700 мм</li>
+                    <li>Для интенсивной плавки</li>
+                    <li>Тип ниппеля: 4TPI</li>
+                </ul>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-type">ULTRA HIGH POWER</div>
+                <h3 class="product-name">UHP Электроды</h3>
+                <ul class="product-specs">
+                    <li>Ø 400–700 мм</li>
+                    <li>Длина 2400–2700 мм</li>
+                    <li>Плотность тока до 30 А/см²</li>
+                    <li>Максимальная стойкость</li>
+                </ul>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-type">CONNECTIONS</div>
+                <h3 class="product-name">Ниппели</h3>
+                <ul class="product-specs">
+                    <li>Типы: 3TPI, 4TPI</li>
+                    <li>Высокопрочный графит</li>
+                    <li>Точная резьба</li>
+                    <li>Надёжное соединение</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 
-// INIT
-document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('active', b.dataset.curr === currency));
-applyI18N();
-renderCategoryStrip();
-updCount();
-render();
-</script>
+    <!-- Specifications Section -->
+    <section class="specs" id="specs">
+        <div class="section-header fade-in">
+            <div class="section-label">Конфигуратор</div>
+            <h2 class="section-title">Подбор электродов под ваши задачи</h2>
+        </div>
+        <div class="configurator">
+            <div class="config-controls fade-in">
+                <div class="control-group">
+                    <label class="control-label">ТИП ЭЛЕКТРОДА</label>
+                    <select class="control-input" id="electrodeType">
+                        <option value="RP">RP (Regular Power)</option>
+                        <option value="HP">HP (High Power)</option>
+                        <option value="UHP">UHP (Ultra High Power)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">ДИАМЕТР (мм): <span id="diameterValue">500</span></label>
+                    <div class="range-slider" id="diameterSlider">
+                        <div class="range-fill" style="width: 60%"></div>
+                        <div class="range-thumb" style="left: 60%"></div>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">ДЛИНА (мм): <span id="lengthValue">2400</span></label>
+                    <div class="range-slider" id="lengthSlider">
+                        <div class="range-fill" style="width: 50%"></div>
+                        <div class="range-thumb" style="left: 50%"></div>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">КОЛИЧЕСТВО (тонн)</label>
+                    <input type="number" class="control-input" id="quantity" value="10" min="1">
+                </div>
+                <button class="btn-primary" style="margin-top: 1rem;">Запросить коммерческое предложение</button>
+            </div>
+            <div class="spec-preview fade-in">
+                <h3 class="preview-title">Параметры конфигурации</h3>
+                <table class="preview-table">
+                    <tr>
+                        <td>Тип электрода</td>
+                        <td id="previewType">UHP</td>
+                    </tr>
+                    <tr>
+                        <td>Диаметр</td>
+                        <td id="previewDiameter">500 мм</td>
+                    </tr>
+                    <tr>
+                        <td>Длина</td>
+                        <td id="previewLength">2400 мм</td>
+                    </tr>
+                    <tr>
+                        <td>Плотность</td>
+                        <td id="previewDensity">1.72 г/см³</td>
+                    </tr>
+                    <tr>
+                        <td>Удельное сопротивление</td>
+                        <td id="previewResistance">6.0 мкΩ·м</td>
+                    </tr>
+                    <tr>
+                        <td>Прочность на изгиб</td>
+                        <td id="previewStrength">12.5 МПа</td>
+                    </tr>
+                    <tr>
+                        <td>Объём партии</td>
+                        <td id="previewVolume">10 т</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Section -->
+    <section class="production" id="production">
+        <div class="section-header fade-in">
+            <div class="section-label">Производство</div>
+            <h2 class="section-title">Полный цикл в Навои</h2>
+        </div>
+        <div class="process-steps">
+            <div class="process-step fade-in">
+                <div class="step-number">01</div>
+                <h3 class="step-title">Подготовка сырья</div>
+                <p class="step-desc">Нефтяной кокс высокой чистоты</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">02</div>
+                <h3 class="step-title">Прессование</h3>
+                <p class="step-desc">Формование заготовок под давлением</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">03</div>
+                <h3 class="step-title">Обжиг</h3>
+                <p class="step-desc">Термообработка при 1000°C</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">04</div>
+                <h3 class="step-title">Графитизация</h3>
+                <p class="step-desc">Нагрев до 2800-3000°C</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">05</div>
+                <h3 class="step-title">Механообработка</h3>
+                <p class="step-desc">Точная нарезка резьбы</p>
+            </div>
+        </div>
+        <div class="production-stats">
+            <div class="prod-stat fade-in">
+                <div class="prod-stat-value number-counter" data-target="15000">0</div>
+                <div class="prod-stat-label">тонн в год мощность</div>
+            </div>
+            <div class="prod-stat fade-in">
+                <div class="prod-stat-value number-counter" data-target="120">0</div>
+                <div class="prod-stat-label">сотрудников</div>
+            </div>
+            <div class="prod-stat fade-in">
+                <div class="prod-stat-value number-counter" data-target="50">0</div>
+                <div class="prod-stat-label">стран экспорта</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Section -->
+    <section class="quality" id="quality">
+        <div class="section-header fade-in">
+            <div class="section-label">Контроль качества</div>
+            <h2 class="section-title">Сертификация и стандарты</h2>
+        </div>
+        <div class="certificates">
+            <div class="cert-card fade-in">
+                <div class="cert-icon">✓</div>
+                <h3 class="cert-title">ISO 9001:2015</h3>
+                <p class="cert-desc">Система менеджмента качества</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-icon">📄</div>
+                <h3 class="cert-title">Паспорт качества</h3>
+                <p class="cert-desc">На каждую партию продукции</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-icon">🔬</div>
+                <h3 class="cert-title">Лаборатория</h3>
+                <p class="cert-desc">Входной и выходной контроль</p>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-icon">🌍</div>
+                <h3 class="cert-title">Экспортный сертификат</h3>
+                <p class="cert-desc">Соответствие стандартам СНГ, ЕС</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header fade-in">
+            <div class="section-label">Контакты</div>
+            <h2 class="section-title">Свяжитесь с нами</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <h3>Центральный офис</h3>
+                <div class="contact-details">
+                    <p>📍 г. Навои, Индустриальная зона, Узбекистан</p>
+                    <p>📞 +998 79 123 45 67</p>
+                    <p>✉️ sales@navoiy-electrode.uz</p>
+                    <p>🕐 Пн-Пт: 09:00 - 18:00 (Tashkent Time)</p>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Региональные менеджеры</h3>
+                    <div class="contact-details">
+                        <p>🇷🇺 СНГ: +7 (XXX) XXX-XX-XX</p>
+                        <p>🇹🇷 Турция: +90 XXX XXX XX XX</p>
+                        <p>🇮🇷 Иран: +98 XXX XXX XXXX</p>
+                        <p>🇰🇿 Казахстан: +7 (XXX) XXX-XX-XX</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form fade-in">
+                <div class="form-group">
+                    <label class="form-label">КОМПАНИЯ</label>
+                    <input type="text" class="form-input" placeholder="Название организации">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">EMAIL</label>
+                    <input type="email" class="form-input" placeholder="korporativ@company.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ТЕЛЕФОН</label>
+                    <input type="tel" class="form-input" placeholder="+998 __ ___ __ __">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">СООБЩЕНИЕ</label>
+                    <textarea class="form-input" placeholder="Опишите вашу потребность в электродах..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Отправить запрос</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo" style="color: var(--bg-off-white);">Navoiy<span>Uz</span>Electrode</a>
+                <p>Производитель графитированных электродов для металлургической промышленности. Прямые поставки с завода в Навои.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Продукция</h4>
+                <ul class="footer-links">
+                    <li><a href="#">RP Электроды</a></li>
+                    <li><a href="#">HP Электроды</a></li>
+                    <li><a href="#">UHP Электроды</a></li>
+                    <li><a href="#">Ниппели</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Компания</h4>
+                <ul class="footer-links">
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Производство</a></li>
+                    <li><a href="#">Сертификаты</a></li>
+                    <li><a href="#">Карьера</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Поддержка</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Документация</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Личный кабинет</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">© 2024 NavoiyUzElectrode. Все права защищены.</div>
+            <div class="footer-lang">
+                <a href="#">RU</a>
+                <a href="#">EN</a>
+                <a href="#">UZ</a>
+                <a href="#">TR</a>
+                <a href="#">FA</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .product-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        });
+
+        // Three.js Hero Animation
+        function initHero3D() {
+            const canvas = document.getElementById('hero-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Create electrode cylinder
+            const geometry = new THREE.CylinderGeometry(1.5, 1.5, 4, 32);
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                metalness: 0.8,
+                roughness: 0.3,
+            });
+            const electrode = new THREE.Mesh(geometry, material);
+            scene.add(electrode);
+
+            // Add glow effect (torus for hot end)
+            const glowGeometry = new THREE.TorusGeometry(1.5, 0.1, 16, 32);
+            const glowMaterial = new THREE.MeshBasicMaterial({
+                color: 0xb87333,
+                transparent: true,
+                opacity: 0.6,
+            });
+            const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+            glow.position.y = 2;
+            glow.rotation.x = Math.PI / 2;
+            scene.add(glow);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            const pointLight = new THREE.PointLight(0xb87333, 1, 10);
+            pointLight.position.set(3, 3, 3);
+            scene.add(pointLight);
+
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(-2, 2, 2);
+            scene.add(directionalLight);
+
+            camera.position.z = 6;
+            camera.position.y = 0.5;
+
+            // Animation
+            let time = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                time += 0.005;
+                electrode.rotation.y += 0.003;
+                electrode.position.y = Math.sin(time) * 0.1;
+                
+                glow.material.opacity = 0.4 + Math.sin(time * 2) * 0.2;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Resize handler
+            window.addEventListener('resize', () => {
+                const container = canvas.parentElement;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+        // Initialize 3D after DOM loaded
+        if (typeof THREE !== 'undefined') {
+            initHero3D();
+        }
+
+        // GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Fade in animations
+        document.querySelectorAll('.fade-in').forEach(el => {
+            ScrollTrigger.create({
+                trigger: el,
+                start: 'top 85%',
+                onEnter: () => el.classList.add('visible'),
+            });
+        });
+
+        // Number counter animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Trigger counters on scroll
+        document.querySelectorAll('.number-counter').forEach(counter => {
+            ScrollTrigger.create({
+                trigger: counter,
+                start: 'top 85%',
+                onEnter: () => animateCounter(counter),
+            });
+        });
+
+        // Configurator functionality
+        const electrodeType = document.getElementById('electrodeType');
+        const diameterSlider = document.getElementById('diameterSlider');
+        const lengthSlider = document.getElementById('lengthSlider');
+        const quantityInput = document.getElementById('quantity');
+
+        const diameterValue = document.getElementById('diameterValue');
+        const lengthValue = document.getElementById('lengthValue');
+
+        const previewType = document.getElementById('previewType');
+        const previewDiameter = document.getElementById('previewDiameter');
+        const previewLength = document.getElementById('previewLength');
+        const previewDensity = document.getElementById('previewDensity');
+        const previewResistance = document.getElementById('previewResistance');
+        const previewStrength = document.getElementById('previewStrength');
+        const previewVolume = document.getElementById('previewVolume');
+
+        const specs = {
+            RP: { density: '1.65 г/см³', resistance: '7.5 мкΩ·м', strength: '10.0 МПа', diameterRange: [200, 400] },
+            HP: { density: '1.70 г/см³', resistance: '6.5 мкΩ·м', strength: '11.5 МПа', diameterRange: [300, 500] },
+            UHP: { density: '1.72 г/см³', resistance: '6.0 мкΩ·м', strength: '12.5 МПа', diameterRange: [400, 700] }
+        };
+
+        let currentDiameter = 500;
+        let currentLength = 2400;
+
+        function updatePreview() {
+            const type = electrodeType.value;
+            const spec = specs[type];
+
+            previewType.textContent = type;
+            previewDiameter.textContent = `${currentDiameter} мм`;
+            previewLength.textContent = `${currentLength} мм`;
+            previewDensity.textContent = spec.density;
+            previewResistance.textContent = spec.resistance;
+            previewStrength.textContent = spec.strength;
+            previewVolume.textContent = `${quantityInput.value} т`;
+        }
+
+        electrodeType.addEventListener('change', updatePreview);
+        quantityInput.addEventListener('input', updatePreview);
+
+        // Slider functionality
+        function setupSlider(sliderElement, valueElement, min, max, callback) {
+            const fill = sliderElement.querySelector('.range-fill');
+            const thumb = sliderElement.querySelector('.range-thumb');
+            let isDragging = false;
+
+            function updateSlider(clientX) {
+                const rect = sliderElement.getBoundingClientRect();
+                let percentage = (clientX - rect.left) / rect.width;
+                percentage = Math.max(0, Math.min(1, percentage));
+                
+                const value = Math.round(min + percentage * (max - min));
+                valueElement.textContent = value;
+                fill.style.width = `${percentage * 100}%`;
+                thumb.style.left = `${percentage * 100}%`;
+                
+                if (callback) callback(value);
+            }
+
+            sliderElement.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                updateSlider(e.clientX);
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) updateSlider(e.clientX);
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            // Touch support
+            sliderElement.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                updateSlider(e.touches[0].clientX);
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (isDragging) updateSlider(e.touches[0].clientX);
+            });
+
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+        }
+
+        setupSlider(diameterSlider, diameterValue, 200, 700, (value) => {
+            currentDiameter = value;
+            updatePreview();
+        });
+
+        setupSlider(lengthSlider, lengthValue, 1800, 2700, (value) => {
+            currentLength = value;
+            updatePreview();
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Спасибо за ваш запрос! Наш менеджер свяжется с вами в течение 24 часов.');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(245, 242, 236, 0.95)';
+            } else {
+                nav.style.background = 'rgba(245, 242, 236, 0.8)';
+            }
+        });
+
+        console.log('NavoiyUzElectrode website initialized successfully');
+    </script>
 </body>
 </html>
